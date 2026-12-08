@@ -1,7 +1,5 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { list } from '@vercel/blob';
 import { agencyConfig } from '@/lib/config';
 import StarRatingInput from '@/components/StarRatingInput';
 
@@ -29,12 +27,6 @@ interface SiteReview {
   source: string;
 }
 
-interface SiteReviewsResponse {
-  reviews: SiteReview[];
-  total: number;
-  averageRating: number;
-}
-
 interface DisplayReview {
   name: string;
   rating: number;
@@ -45,47 +37,72 @@ interface DisplayReview {
   sortTime: number;
 }
 
-export default function Testimonials() {
-  const [placeData, setPlaceData] = useState<PlaceDetails | null>(null);
-  const [siteReviews, setSiteReviews] = useState<SiteReviewsResponse | null>(null);
-  const [loading, setLoading] = useState(true);
+async function fetchGoogleReviews(): Promise<PlaceDetails | null> {
+  const apiKey = process.env.GOOGLE_PLACES_API_KEY;
+  const placeId = process.env.GOOGLE_PLACE_ID || agencyConfig.google.placeId;
+  if (!apiKey || !placeId) return null;
 
-  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_PLACES_API_KEY;
-  const placeId = process.env.NEXT_PUBLIC_GOOGLE_PLACE_ID;
+  try {
+    const response = await fetch(
+      `https://maps.googleapis.com/maps/api/place/details/json?place_id=${placeId}&fields=rating,user_ratings_total,reviews&key=${apiKey}`,
+      { next: { revalidate: 3600 } }
+    );
+    if (!response.ok) return null;
+    const data = await response.json();
+    if (data.status !== 'OK') return null;
+    return data.result as PlaceDetails;
+  } catch {
+    return null;
+  }
+}
 
-  useEffect(() => {
-    async function fetchAllReviews() {
-      const promises: Promise<void>[] = [];
+async function fetchWebsiteReviews(): Promise<{ reviews: SiteReview[]; total: number; averageRating: number } | null> {
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return null;
 
-      // Fetch Google reviews
-      if (apiKey && placeId) {
-        promises.push(
-          fetch('/api/google-reviews')
-            .then(res => res.ok ? res.json() : null)
-            .then(data => setPlaceData(data))
-            .catch(() => {})
-        );
+  try {
+    const { blobs } = await list({ prefix: 'reviews/' });
+    const reviews: SiteReview[] = [];
+
+    for (const blob of blobs) {
+      if (!blob.pathname.endsWith('-review.json')) continue;
+      try {
+        const res = await fetch(blob.url, { next: { revalidate: 3600 } });
+        if (!res.ok) continue;
+        const data = await res.json();
+        reviews.push({
+          id: data.id,
+          rating: data.rating,
+          comment: data.comment || '',
+          name: data.name || '',
+          createdAt: data.createdAt || blob.uploadedAt.toISOString(),
+          source: 'website',
+        });
+      } catch {
+        // Skip malformed review blob
       }
-
-      // Fetch site reviews
-      promises.push(
-        fetch('/api/reviews')
-          .then(res => res.ok ? res.json() : null)
-          .then(data => { if (data) setSiteReviews(data); })
-          .catch(() => {})
-      );
-
-      await Promise.all(promises);
-      setLoading(false);
     }
 
-    fetchAllReviews();
-  }, [apiKey, placeId]);
+    reviews.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    const total = reviews.length;
+    const averageRating = total > 0
+      ? Math.round((reviews.reduce((sum, r) => sum + r.rating, 0) / total) * 10) / 10
+      : 0;
 
-  // Build merged review list
+    return { reviews, total, averageRating };
+  } catch {
+    return null;
+  }
+}
+
+export default async function Testimonials() {
+  const [placeData, siteReviews] = await Promise.all([
+    fetchGoogleReviews(),
+    fetchWebsiteReviews(),
+  ]);
+
   const googleReviews: DisplayReview[] = (placeData?.reviews || [])
-    .filter(r => r.rating >= 2)
-    .map(r => ({
+    .filter((r) => r.rating >= 2)
+    .map((r) => ({
       name: r.author_name,
       rating: r.rating,
       text: r.text,
@@ -96,8 +113,8 @@ export default function Testimonials() {
     }));
 
   const websiteReviews: DisplayReview[] = (siteReviews?.reviews || [])
-    .filter(r => r.rating >= 2 && r.comment)
-    .map(r => ({
+    .filter((r) => r.rating >= 2 && r.comment)
+    .map((r) => ({
       name: r.name || 'Customer',
       rating: r.rating,
       text: r.comment,
@@ -106,35 +123,40 @@ export default function Testimonials() {
       sortTime: new Date(r.createdAt).getTime(),
     }));
 
-  // Merge and interleave — show top 6, mixing sources
   const allReviews = [...googleReviews, ...websiteReviews]
     .sort((a, b) => b.sortTime - a.sortTime)
     .slice(0, 6);
 
-  const googleCount = placeData?.user_ratings_total || 0;
+  const googleCount = placeData?.user_ratings_total || agencyConfig.google.reviewCount;
+  const googleRating = placeData?.rating || agencyConfig.google.rating;
   const siteCount = siteReviews?.total || 0;
   const hasAnyReviews = allReviews.length > 0;
 
-  // Fallback when no reviews at all
-  if (!loading && !hasAnyReviews) {
+  // Server-rendered summary when live API credentials aren't available — zero CLS, crawlable HTML
+  if (!hasAnyReviews) {
     return (
       <section className="py-16 bg-gray-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">
-            Customer Reviews
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+            What Our Tulsa Customers Say
           </h2>
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <StarRatingInput rating={Math.round(googleRating)} size="sm" />
+            <span className="text-lg font-semibold text-gray-900">{googleRating.toFixed(1)}</span>
+            <span className="text-gray-600">({googleCount} Google reviews)</span>
+          </div>
           <p className="text-gray-600 mb-6">
-            See what our customers are saying about their experience.
+            Rated by real Tulsa-area drivers on Google Business Profile.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href="https://maps.google.com/?cid=7456621553477419244"
+              href={agencyConfig.google.businessUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-white border border-gray-300 px-6 py-3 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors"
             >
               <GoogleIcon />
-              View Our Google Reviews
+              Read Our Google Reviews
             </a>
             <Link
               href="/review"
@@ -148,50 +170,39 @@ export default function Testimonials() {
     );
   }
 
-  if (loading) {
-    return (
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <div className="animate-pulse">Loading reviews...</div>
-        </div>
-      </section>
-    );
-  }
-
-  // Build JSON-LD schema with both sources
-  const schemaReviews = allReviews.map(review => ({
-    "@type": "Review",
-    "author": {
-      "@type": "Person",
-      "name": review.name
+  const schemaReviews = allReviews.map((review) => ({
+    '@type': 'Review',
+    author: {
+      '@type': 'Person',
+      name: review.name,
     },
-    "reviewRating": {
-      "@type": "Rating",
-      "ratingValue": review.rating,
-      "bestRating": 5,
-      "worstRating": 1
+    reviewRating: {
+      '@type': 'Rating',
+      ratingValue: review.rating,
+      bestRating: 5,
+      worstRating: 1,
     },
-    "reviewBody": review.text,
+    reviewBody: review.text,
   }));
 
   const totalReviewCount = googleCount + siteCount;
-  const aggregateRating = placeData?.rating || siteReviews?.averageRating || 0;
+  const aggregateRating = placeData?.rating || siteReviews?.averageRating || googleRating;
 
   const reviewSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": "https://cheapestcarinsurancetulsa.com/#organization",
-    "name": agencyConfig.name,
+    '@context': 'https://schema.org',
+    '@type': 'InsuranceAgency',
+    '@id': 'https://cheapestcarinsurancetulsa.com/#organization',
+    name: agencyConfig.name,
     ...(totalReviewCount > 0 && {
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": aggregateRating,
-        "reviewCount": totalReviewCount,
-        "bestRating": 5,
-        "worstRating": 1
-      }
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: aggregateRating,
+        reviewCount: totalReviewCount,
+        bestRating: 5,
+        worstRating: 1,
+      },
     }),
-    "review": schemaReviews
+    review: schemaReviews,
   };
 
   return (
@@ -207,12 +218,8 @@ export default function Testimonials() {
             What Our Customers Say
           </h2>
           <div className="flex items-center justify-center gap-3 flex-wrap">
-            {placeData?.rating && (
-              <>
-                <StarRatingInput rating={Math.round(placeData.rating)} size="sm" />
-                <span className="text-lg font-semibold">{placeData.rating.toFixed(1)}</span>
-              </>
-            )}
+            <StarRatingInput rating={Math.round(aggregateRating)} size="sm" />
+            <span className="text-lg font-semibold">{aggregateRating.toFixed(1)}</span>
             <span className="text-gray-500">
               {googleCount > 0 && `${googleCount} Google review${googleCount !== 1 ? 's' : ''}`}
               {googleCount > 0 && siteCount > 0 && ' + '}
@@ -232,6 +239,9 @@ export default function Testimonials() {
                   <img
                     src={review.photoUrl}
                     alt={`${review.name} profile photo`}
+                    width={40}
+                    height={40}
+                    loading="lazy"
                     className="w-10 h-10 rounded-full"
                   />
                 )}
@@ -251,7 +261,7 @@ export default function Testimonials() {
 
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
-            href="https://maps.google.com/?cid=7456621553477419244"
+            href={agencyConfig.google.businessUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="text-blue-600 font-medium hover:text-blue-700"
@@ -293,7 +303,7 @@ function SourceBadge({ source }: { source: 'google' | 'website' }) {
 
 function GoogleIcon({ className = 'w-5 h-5' }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
       <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
       <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>

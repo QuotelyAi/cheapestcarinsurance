@@ -89,134 +89,161 @@ export const metadata: Metadata = {
   },
 };
 
-// Enhanced JSON-LD structured data for local SEO domination
+// Enhanced JSON-LD structured data for local SEO
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "InsuranceAgency",
-  "@id": "https://cheapestcarinsurancetulsa.com/#organization",
-  "name": agencyConfig.name,
-  "legalName": agencyConfig.legalName,
-  "description": `Compare auto insurance from ${carrierCount} carriers in Tulsa, OK. Licensed independent agency serving Tulsa County and Northeast Oklahoma.`,
-  "url": "https://cheapestcarinsurancetulsa.com",
-  "telephone": agencyConfig.phone,
-  "email": agencyConfig.email,
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": agencyConfig.address.street,
-    "addressLocality": agencyConfig.address.city,
-    "addressRegion": agencyConfig.address.state,
-    "postalCode": agencyConfig.address.zip,
-    "addressCountry": "US"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": agencyConfig.geo.latitude,
-    "longitude": agencyConfig.geo.longitude
-  },
-  "openingHoursSpecification": [
+  "@graph": [
     {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      "opens": agencyConfig.hours.weekdays.open,
-      "closes": agencyConfig.hours.weekdays.close
-    }
-  ],
-  "areaServed": [
-    ...serviceAreas.primary.map(area => ({
-      "@type": "City",
-      "name": area.city,
-      "containedInPlace": {
-        "@type": "State",
-        "name": "Oklahoma"
+      "@type": "WebSite",
+      "@id": "https://cheapestcarinsurancetulsa.com/#website",
+      "url": "https://cheapestcarinsurancetulsa.com/",
+      "name": agencyConfig.name,
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://cheapestcarinsurancetulsa.com/#organization"
       }
-    })),
-    {
-      "@type": "AdministrativeArea",
-      "name": "Tulsa County"
     },
     {
-      "@type": "AdministrativeArea",
-      "name": "Northeast Oklahoma"
-    }
-  ],
-  "serviceType": [
-    "Auto Insurance",
-    "Car Insurance",
-    "Vehicle Insurance",
-    "Liability Insurance",
-    "Full Coverage Insurance"
-  ],
-  "sameAs": [
-    agencyConfig.social.facebook,
-    agencyConfig.google.businessUrl
-  ],
-  "founder": {
-    "@type": "Person",
-    "@id": "https://cheapestcarinsurancetulsa.com/#founder",
-    "name": founderConfig.name,
-    "jobTitle": founderConfig.title,
-    "description": founderConfig.shortBio,
-    "hasCredential": {
-      "@type": "EducationalOccupationalCredential",
-      "credentialCategory": "license",
-      "name": "Oklahoma Insurance License",
-      "identifier": founderConfig.credentials[0]?.number,
-      "recognizedBy": {
-        "@type": "Organization",
-        "name": "Oklahoma Insurance Department",
-        "url": "https://www.oid.ok.gov/"
-      }
-    }
-  },
-  "knowsAbout": [
-    "Auto Insurance",
-    "Car Insurance",
-    "Oklahoma Insurance Law",
-    "Insurance Rate Comparison",
-    "Liability Insurance",
-    "Full Coverage Insurance",
-    "Uninsured Motorist Coverage"
-  ],
-  "slogan": "Compare Car Insurance from 10 Carriers",
-  "foundingLocation": {
-    "@type": "Place",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Tulsa",
-      "addressRegion": "OK",
-      "addressCountry": "US"
-    }
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": agencyConfig.google.rating,
-    "reviewCount": agencyConfig.google.reviewCount,
-    "bestRating": 5,
-    "worstRating": 1
-  },
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Car Insurance Services",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Liability Car Insurance",
-          "description": "Oklahoma minimum coverage 25/50/25"
+      "@type": "InsuranceAgency",
+      "@id": "https://cheapestcarinsurancetulsa.com/#organization",
+      "name": agencyConfig.name,
+      "legalName": agencyConfig.legalName,
+      "description": `Compare auto insurance from ${carrierCount} carriers in Tulsa, OK. Licensed independent agency serving Tulsa County and Northeast Oklahoma.`,
+      "url": "https://cheapestcarinsurancetulsa.com/",
+      "logo": "https://cheapestcarinsurancetulsa.com/logo.jpg",
+      "image": "https://cheapestcarinsurancetulsa.com/og-home.jpg",
+      "telephone": agencyConfig.phone,
+      "email": agencyConfig.email,
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "Insurance Agency License",
+        "name": "Oklahoma Insurance License",
+        "identifier": agencyConfig.oklahomaLicenseNumber,
+        "recognizedBy": {
+          "@type": "GovernmentOrganization",
+          "name": "Oklahoma Insurance Department",
+          "url": "https://www.oid.ok.gov/"
         }
       },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Full Coverage Car Insurance",
-          "description": "Comprehensive and collision coverage"
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": agencyConfig.address.street,
+        "addressLocality": agencyConfig.address.city,
+        "addressRegion": agencyConfig.address.state,
+        "postalCode": agencyConfig.address.zip,
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": agencyConfig.geo.latitude,
+        "longitude": agencyConfig.geo.longitude
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": agencyConfig.hours.weekdays.open,
+          "closes": agencyConfig.hours.weekdays.close
         }
-      }
-    ]
-  },
-  "priceRange": "$$"
+      ],
+      "areaServed": [
+        ...serviceAreas.primary.map(area => ({
+          "@type": "City",
+          "name": area.city,
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Oklahoma"
+          }
+        })),
+        {
+          "@type": "AdministrativeArea",
+          "name": "Tulsa County"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Northeast Oklahoma"
+        }
+      ],
+      "serviceType": [
+        "Auto Insurance",
+        "Car Insurance",
+        "Vehicle Insurance",
+        "Liability Insurance",
+        "Full Coverage Insurance"
+      ],
+      "sameAs": [
+        agencyConfig.social.facebook,
+        agencyConfig.google.businessUrl
+      ],
+      "founder": {
+        "@type": "Person",
+        "@id": "https://cheapestcarinsurancetulsa.com/#founder",
+        "name": founderConfig.name,
+        "jobTitle": founderConfig.title,
+        "description": founderConfig.shortBio,
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "license",
+          "name": "Oklahoma Insurance License",
+          "identifier": founderConfig.credentials[0]?.number,
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Oklahoma Insurance Department",
+            "url": "https://www.oid.ok.gov/"
+          }
+        }
+      },
+      "knowsAbout": [
+        "Auto Insurance",
+        "Car Insurance",
+        "Oklahoma Insurance Law",
+        "Insurance Rate Comparison",
+        "Liability Insurance",
+        "Full Coverage Insurance",
+        "Uninsured Motorist Coverage"
+      ],
+      "slogan": `Compare Car Insurance from ${carrierCount} Carriers`,
+      "foundingLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Tulsa",
+          "addressRegion": "OK",
+          "addressCountry": "US"
+        }
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": agencyConfig.google.rating,
+        "reviewCount": agencyConfig.google.reviewCount,
+        "bestRating": 5,
+        "worstRating": 1
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Car Insurance Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Liability Car Insurance",
+              "description": "Oklahoma minimum coverage 25/50/25"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Full Coverage Car Insurance",
+              "description": "Comprehensive and collision coverage"
+            }
+          }
+        ]
+      },
+      "priceRange": "$$"
+    }
+  ]
 };
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;

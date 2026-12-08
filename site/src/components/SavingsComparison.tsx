@@ -37,25 +37,25 @@ const carrierData: CarrierSavings[] = [
     disclaimer: 'Savings vary by state and individual circumstances.',
   },
   {
-    name: 'Liberty Mutual',
-    mainStat: '$950+',
+    name: 'Safeco',
+    mainStat: 'Up to 25%',
     details: [
-      'Average savings when bundling auto and home',
-      'Multi-policy discount available',
-      'New customer discounts',
-      'Safe driver rewards',
+      'RightTrack safe-driving program savings up to 30%',
+      'Bundle auto and home for multi-policy savings',
+      'Accident-free and claims-free discounts',
+      'Teen safety and good student discounts',
     ],
-    source: 'LibertyMutual.com',
-    disclaimer: 'Bundling discount based on Liberty Mutual data.',
+    source: 'Safeco.com',
+    disclaimer: 'Savings and discount availability vary by state and individual policy.',
   },
   {
     name: 'Mercury Insurance',
     mainStat: 'Up to 40%',
     details: [
-      'MercuryGO telematics program saves up to 40%',
-      'RealDrive program saves up to 20% (CA)',
-      'Multi-car discount available',
-      'Good driver discounts',
+      'MercuryGO safe-driving program discounts',
+      'Multi-car and multi-policy bundle discounts',
+      'Good driver and anti-theft discounts',
+      'Pay-in-full and e-signature savings',
     ],
     source: 'MercuryInsurance.com',
     disclaimer: 'Savings vary by state and driving behavior.',
@@ -146,8 +146,9 @@ export default function SavingsComparison() {
             Individual savings will vary based on your specific circumstances, driving history, location,
             coverage selections, and other factors. Past savings by other customers do not guarantee
             that you will achieve similar results. We recommend comparing quotes from multiple carriers
-            to find the best rate for your situation. Cheapest Car Insurance Tulsa is a lead generation
-            service and does not guarantee any specific savings amount.
+            to find the best rate for your situation. Cheapest Car Insurance Tulsa is a licensed
+            independent Oklahoma insurance agency (OK License #3003308992) and does not guarantee
+            any specific savings amount.
           </p>
         </div>
       </div>

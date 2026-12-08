@@ -11,7 +11,7 @@ interface Props {
 }
 
 // Reserved routes that shouldn't be handled by this catch-all
-const RESERVED_ROUTES = ['blog', 'quote', 'api'];
+const RESERVED_ROUTES = ['blog', 'quote', 'api', 'home'];
 
 /**
  * Extract a clean meta description from HTML content.

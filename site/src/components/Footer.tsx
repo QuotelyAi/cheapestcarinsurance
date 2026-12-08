@@ -161,15 +161,21 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Service Areas - Important for Local SEO */}
+        {/* Service Areas - Linked to Local SEO Landing Pages */}
         <div className="border-t border-gray-800 mt-8 pt-8">
           <h4 className="text-sm font-semibold text-gray-400 mb-3">Service Areas</h4>
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-500">
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-gray-400">
             {serviceAreas.primary.map((area) => (
-              <span key={area.slug}>{area.city}</span>
+              <Link
+                key={area.slug}
+                href={area.slug === 'tulsa' ? '/' : `/car-insurance-${area.slug}`}
+                className="hover:text-white transition-colors"
+              >
+                {area.city} Car Insurance
+              </Link>
             ))}
-            <span>Tulsa County</span>
-            <span>Northeast Oklahoma</span>
+            <span className="text-gray-500">Tulsa County</span>
+            <span className="text-gray-500">Northeast Oklahoma</span>
           </div>
         </div>
 

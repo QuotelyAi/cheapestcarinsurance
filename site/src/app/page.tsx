@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { getPosts } from '@/lib/wordpress';
 import { carrierCount } from '@/lib/config';
 import HeroSection from '@/components/HeroSection';
-import InsurancePricingCalculator from '@/components/InsurancePricingCalculator';
+import LazyPricingCalculator from '@/components/LazyPricingCalculator';
 import WhyChooseUs from '@/components/WhyChooseUs';
 import SavingsComparison from '@/components/SavingsComparison';
 import Testimonials from '@/components/Testimonials';
@@ -11,12 +11,14 @@ import ModernCTA from '@/components/ModernCTA';
 import PostCard from '@/components/PostCard';
 import Link from 'next/link';
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: `Compare Car Insurance in Tulsa | ${carrierCount} Carriers | Free Quotes`,
   description: `Compare auto insurance from ${carrierCount} carriers including Progressive, GEICO, Safeco & more. Get free quotes from a licensed Oklahoma independent agency. No obligation.`,
   keywords: ['car insurance Tulsa', 'auto insurance Tulsa OK', 'Oklahoma car insurance', 'Tulsa insurance quotes', 'compare car insurance'],
   alternates: {
-    canonical: 'https://cheapestcarinsurancetulsa.com',
+    canonical: 'https://cheapestcarinsurancetulsa.com/',
   },
   openGraph: {
     title: `Compare Car Insurance in Tulsa | ${carrierCount} Carriers`,
@@ -31,17 +33,17 @@ export default async function Home() {
 
   return (
     <div>
-      {/* Hero Section */}
+      {/* Hero Section (Primary Above-the-Fold Quote Entry) */}
       <HeroSection />
-
-      {/* Insurance Pricing Calculator */}
-      <InsurancePricingCalculator />
 
       {/* Why Choose Us */}
       <WhyChooseUs />
 
       {/* Carrier Savings Comparison */}
       <SavingsComparison />
+
+      {/* Lazy-Loaded Interactive Rate Estimator */}
+      <LazyPricingCalculator />
 
       {/* Testimonials - Real Google Reviews Only */}
       <Testimonials />
