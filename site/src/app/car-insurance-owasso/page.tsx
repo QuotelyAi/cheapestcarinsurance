@@ -8,18 +8,20 @@ const slug = 'owasso';
 const driveTime = '20 minutes';
 
 export const metadata: Metadata = {
-  title: `Cheapest Car Insurance ${city}, OK | Free Quotes`,
-  description: `Get the cheapest car insurance rates in ${city}, Oklahoma. Compare ${carrierCount} carriers instantly. Licensed independent agent serving ${city} and ${county} County.`,
+  title: {
+    absolute: `Cheap Car Insurance ${city}, OK (2026–2027) | Online Quotes`,
+  },
+  description: `Compare ${city}, OK car insurance quotes for 2026–2027 from ${carrierCount} carriers. Fast online 25/50/25 liability & full coverage comparison from a licensed OK agency.`,
   keywords: [
     `car insurance ${city}`,
     `auto insurance ${city} OK`,
-    `cheap car insurance ${city}`,
+    `cheap car insurance ${city} 2026`,
     `${city} car insurance quotes`,
-    `insurance agents ${city} Oklahoma`,
+    `${city} 25/50/25 liability insurance`,
   ],
   openGraph: {
-    title: `Cheapest Car Insurance ${city}, OK | Free Quotes`,
-    description: `Compare car insurance rates in ${city}, Oklahoma from ${carrierCount} carriers.`,
+    title: `Cheap Car Insurance ${city}, OK (2026–2027) | Online Quotes`,
+    description: `Compare ${city}, OK car insurance quotes for 2026–2027 from ${carrierCount} carriers. Fast online 25/50/25 liability & full coverage comparison.`,
     type: 'website',
   },
   alternates: {

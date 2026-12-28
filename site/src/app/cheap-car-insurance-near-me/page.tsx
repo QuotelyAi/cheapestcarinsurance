@@ -3,18 +3,22 @@ import Link from 'next/link';
 import { agencyConfig, carrierCount, oklahomaCompliance } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: 'Cheap Car Insurance Near Me | Local Quotes in 2 Minutes',
-  description: 'Find cheap car insurance near you. Compare rates from 10+ carriers instantly. Licensed local agents, free quotes, no obligation. Get the best price today.',
+  title: {
+    absolute: 'Cheap Car Insurance Near Me in OK (2026–2027) | Online Quotes',
+  },
+  description:
+    'Compare cheap car insurance near you in Oklahoma for 2026–2027. Side-by-side 25/50/25 liability & full coverage quotes from 10 carriers online in minutes.',
   keywords: [
     'cheap car insurance near me',
-    'affordable auto insurance near me',
+    'affordable auto insurance near me oklahoma',
     'car insurance quotes near me',
-    'cheapest insurance agents near me',
-    'local car insurance companies',
+    '25/50/25 liability car insurance oklahoma',
+    'online car insurance quotes oklahoma',
   ],
   openGraph: {
-    title: 'Cheap Car Insurance Near Me | Local Quotes in 2 Minutes',
-    description: 'Find cheap car insurance near you. Compare rates from 10+ carriers instantly.',
+    title: 'Cheap Car Insurance Near Me in OK (2026–2027) | Online Quotes',
+    description:
+      'Compare cheap car insurance near you in Oklahoma for 2026–2027. Fast online 25/50/25 liability & full coverage quotes from 10 carriers.',
     type: 'website',
   },
   alternates: {
@@ -22,32 +26,83 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
+const pageUrl = 'https://cheapestcarinsurancetulsa.com/cheap-car-insurance-near-me';
+
+const faqs = [
+  {
+    question: 'How do I find the cheapest car insurance near me in Oklahoma for 2026–2027?',
+    answer:
+      'Comparing personal auto quotes from multiple Oklahoma-licensed carriers at the same coverage limits is the fastest way to find competitive rates. Our independent agency compares 10 carriers online so you can review 25/50/25 liability and full coverage side by side.',
+  },
+  {
+    question: 'What is Oklahoma\'s minimum car insurance requirement?',
+    answer:
+      'Oklahoma law requires personal auto drivers to carry at least 25/50/25 liability insurance: $25,000 bodily injury per person, $50,000 bodily injury per accident, and $25,000 property damage liability.',
+  },
+  {
+    question: 'Can I compare quotes and get proof of insurance online the same day?',
+    answer:
+      'Yes. You can start a free online quote in minutes, compare carriers with a licensed Oklahoma agent (License #3003308992), and in many cases receive digital Oklahoma proof of insurance the same day your policy binds.',
+  },
+  {
+    question: 'Does a "no deposit" car insurance policy exist in Oklahoma?',
+    answer:
+      'Oklahoma insurers require an initial payment (typically your first month\'s premium) to activate a policy. However, comparing 10 carriers online helps you find lower down payment plans and flexible monthly billing options.',
+  },
+];
+
+const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': 'https://cheapestcarinsurancetulsa.com/#local-agency',
-  'name': agencyConfig.name,
-  'description': 'Local independent insurance agency comparing cheap car insurance from 10+ carriers.',
-  'url': 'https://cheapestcarinsurancetulsa.com/cheap-car-insurance-near-me',
-  'telephone': agencyConfig.phone,
-  'address': {
-    '@type': 'PostalAddress',
-    'streetAddress': agencyConfig.address.street,
-    'addressLocality': agencyConfig.address.city,
-    'addressRegion': agencyConfig.address.state,
-    'postalCode': agencyConfig.address.zip,
-    'addressCountry': 'US',
-  },
-  'areaServed': [
-    { '@type': 'City', 'name': 'Tulsa', 'containedInPlace': { '@type': 'State', 'name': 'Oklahoma' } },
-    { '@type': 'AdministrativeArea', 'name': 'Northeast Oklahoma' },
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Cheap Car Insurance Near Me in Oklahoma (2026–2027)',
+      description:
+        'Compare cheap car insurance near you in Oklahoma for 2026–2027. Fast online quotes for 25/50/25 liability and full coverage from 10 carriers.',
+      inLanguage: 'en-US',
+      isPartOf: {
+        '@id': 'https://cheapestcarinsurancetulsa.com/#website',
+      },
+      about: {
+        '@id': 'https://cheapestcarinsurancetulsa.com/#organization',
+      },
+      breadcrumb: {
+        '@id': `${pageUrl}#breadcrumb`,
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: 'https://cheapestcarinsurancetulsa.com/',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Cheap Car Insurance Near Me',
+          item: pageUrl,
+        },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
   ],
-  'priceRange': '$$',
-  'aggregateRating': {
-    '@type': 'AggregateRating',
-    'ratingValue': agencyConfig.google.rating,
-    'reviewCount': agencyConfig.google.reviewCount,
-  },
 };
 
 export default function CheapInsuranceNearMe() {
@@ -55,30 +110,39 @@ export default function CheapInsuranceNearMe() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
       <div className="min-h-screen">
         <section className="bg-gradient-to-br from-blue-900 to-blue-700 text-white py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav aria-label="Breadcrumb" className="mb-6">
+              <ol className="flex items-center space-x-2 text-sm text-blue-200">
+                <li><Link href="/" className="hover:text-white">Home</Link></li>
+                <li>/</li>
+                <li>Cheap Car Insurance Near Me</li>
+              </ol>
+            </nav>
             <div className="max-w-3xl">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">Cheap Car Insurance Near You</h1>
+              <h1 className="text-4xl md:text-5xl font-bold mb-6">
+                Cheap Car Insurance Near You in Oklahoma (2026–2027)
+              </h1>
               <p className="text-xl text-blue-100 mb-8">
-                Find affordable auto insurance from {carrierCount} carriers. Compare rates instantly from a licensed local agency. Free quotes, no obligation.
+                Compare personal auto insurance rates from {carrierCount} carriers online. Fast quotes for Oklahoma 25/50/25 liability and full coverage from a licensed independent agency (OK License #{agencyConfig.oklahomaLicenseNumber}).
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
                   href="/quote"
                   className="inline-block bg-white text-blue-900 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-50 transition-colors text-center"
                 >
-                  Get Your Free Quote
+                  Get Your Free Online Quote
                 </Link>
-                <a
-                  href={`tel:${agencyConfig.phone.replace(/\D/g, '')}`}
+                <Link
+                  href="/estimate"
                   className="inline-block bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/10 transition-colors text-center"
                 >
-                  Call {agencyConfig.phone}
-                </a>
+                  Estimate Your Rate
+                </Link>
               </div>
             </div>
           </div>
@@ -87,105 +151,124 @@ export default function CheapInsuranceNearMe() {
         <section className="py-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="prose prose-lg max-w-none">
-              <h2>How to Find the Cheapest Car Insurance Near You</h2>
+              <h2>How to Compare Cheap Car Insurance Near You for 2026–2027</h2>
               <p>
-                Finding cheap car insurance doesn't mean settling for poor coverage. Our independent agency compares rates from {carrierCount} carriers to find you the absolute best price for your driving needs, right in your area.
+                Searching for cheap car insurance near you doesn&apos;t require calling carrier after carrier. Our licensed Oklahoma independent agency (License #{agencyConfig.oklahomaLicenseNumber}) compares personal auto rates from {carrierCount} carriers online—so you can compare 25/50/25 liability and full coverage side by side in minutes.
               </p>
 
-              <h3>Why Shop Local for Car Insurance?</h3>
+              <h3>Why Shop Through a Licensed Independent Oklahoma Agency?</h3>
               <p>
-                Local independent agents like us understand your area's specific insurance needs—local traffic patterns, weather risks, and driving behaviors. We customize your coverage for your neighborhood and commute, not one-size-fits-all pricing.
+                Unlike single-carrier companies, an independent agency helps you compare multiple insurers using Oklahoma-specific underwriting factors like ZIP code weather exposure, commute corridors, and discount eligibility:
               </p>
               <ul>
-                <li>Personalized Service: We know your area and your needs</li>
-                <li>Multiple Carriers: Compare {carrierCount} options instead of being locked into one company</li>
-                <li>Instant Quotes: Get 2-minute quotes online or over the phone</li>
-                <li>Local Expertise: Licensed Oklahoma agents who understand state requirements</li>
-                <li>Ongoing Support: We're here when you need claims help or coverage questions</li>
+                <li><strong>{carrierCount} Carrier Options:</strong> Compare GEICO, Progressive, Safeco, Mercury, Bristol West, National General, Equity, Harbor, Falcon, and Assurance America</li>
+                <li><strong>Fast Online Quotes:</strong> Start online via our <Link href="/quote" className="text-blue-600 hover:text-blue-700 font-medium">quote form</Link> or preview ballpark pricing in our <Link href="/estimate" className="text-blue-600 hover:text-blue-700 font-medium">rate estimator</Link></li>
+                <li><strong>Oklahoma Expertise:</strong> Licensed agents familiar with Oklahoma 25/50/25 rules, Service Oklahoma verification, and SR-22 filings</li>
+                <li><strong>No Obligation:</strong> Review coverage limits, deductibles, and payment options clearly before you decide</li>
               </ul>
 
-              <h3>How to Get Cheap Car Insurance in Your Area</h3>
-              <p>Finding affordable coverage involves these key steps:</p>
+              <h3>5 Steps to Lower Your Car Insurance Cost</h3>
               <ol>
-                <li>Compare Multiple Quotes: Never accept the first quote. We compare {carrierCount} carriers in 2 minutes.</li>
-                <li>Review Your Coverage: Minimum liability is required, but full coverage (comprehensive + collision) protects you in accidents and weather.</li>
-                <li>Choose Your Deductible: Higher deductibles ($1,000) mean lower monthly premiums, but you'll pay more if you claim.</li>
-                <li>Ask About Discounts: Good driver (3–10%), bundling home/auto (15–25%), safety features (2–10%), and telematics (10–30%).</li>
-                <li>Lock in Your Rate: Once you find the cheapest option, lock it in before rates change.</li>
+                <li><strong>Compare Multiple Carriers:</strong> Rates for the exact same driver can differ substantially from one insurer to another.</li>
+                <li><strong>Match Coverage to Your Vehicle:</strong> Minimum 25/50/25 liability satisfies Oklahoma law, while full coverage (comprehensive + collision) protects financed vehicles and guards against hail or collision losses.</li>
+                <li><strong>Adjust Deductibles Thoughtfully:</strong> Choosing a higher comprehensive or collision deductible typically lowers your monthly premium, provided you are comfortable covering the deductible if a claim occurs.</li>
+                <li><strong>Check Eligible Discounts:</strong> Ask about clean-driving records, multi-vehicle policies, bundling auto with home or renters insurance, paperless billing, auto-pay, and usage-based telematics programs.</li>
+                <li><strong>Avoid Coverage Lapses:</strong> Maintaining continuous insurance history generally helps you qualify for more competitive tiers at renewal.</li>
               </ol>
 
-              <h3>Why Rates Vary in Your Area</h3>
-              <p>Several local factors affect car insurance prices in your neighborhood:</p>
+              <h3>Why Car Insurance Rates Vary by ZIP Code</h3>
               <ul>
-                <li>Accident Frequency: Urban areas and main highways have higher accident rates, raising premiums.</li>
-                <li>Theft Rates: Some neighborhoods have higher theft claims, affecting comprehensive coverage.</li>
-                <li>Traffic Density: Rush hour congestion increases accident likelihood.</li>
-                <li>Weather Exposure: Hail, flooding, and severe weather increase comprehensive claims.</li>
-                <li>Local Carrier Competition: Some carriers price aggressively in certain zip codes.</li>
+                <li><strong>Traffic &amp; Collision Frequency:</strong> Major corridors like I-44, I-35, US-169, and US-75 experience higher accident density.</li>
+                <li><strong>Severe Weather &amp; Hail Exposure:</strong> Oklahoma hailstorms and wind events influence comprehensive coverage pricing.</li>
+                <li><strong>Vehicle Repair &amp; Theft Trends:</strong> Local repair labor rates and theft statistics affect comprehensive and collision costs.</li>
+                <li><strong>Carrier Appetite:</strong> Each insurance company prices specific Oklahoma ZIP codes and driver profiles differently.</li>
               </ul>
 
-              <h3>Types of Coverage You'll See</h3>
+              <h3>Personal Auto Coverage Options Explained</h3>
               <ul>
-                <li>Liability Insurance: Covers damage you cause to others. Oklahoma minimum is 25/50/25.</li>
-                <li>Comprehensive: Covers theft, weather, vandalism, animals. Often required by lenders.</li>
-                <li>Collision: Covers accident damage. Usually bundled with comprehensive as "full coverage."</li>
-                <li>Uninsured Motorist: Protects you if hit by uninsured drivers (~15% of OK drivers).</li>
-                <li>Medical Payments: Covers medical expenses from accidents.</li>
+                <li><strong>Liability Insurance (25/50/25 Minimum):</strong> Covers bodily injury and property damage you cause to others.</li>
+                <li><strong>Comprehensive Coverage:</strong> Helps cover non-collision losses such as hail, severe storms, theft, vandalism, and animal strikes.</li>
+                <li><strong>Collision Coverage:</strong> Helps pay to repair or replace your vehicle after an accident, regardless of fault.</li>
+                <li><strong>Uninsured / Underinsured Motorist:</strong> Helps protect you and your passengers if hit by an uninsured or underinsured driver on Oklahoma roads.</li>
+                <li><strong>Medical Payments (MedPay):</strong> Helps pay medical bills for you and your passengers after a covered accident.</li>
               </ul>
 
               <div className="bg-blue-50 border-l-4 border-blue-500 p-6 my-8">
-                <h4 className="text-blue-900 font-semibold mb-2">Oklahoma Insurance Requirements</h4>
+                <h4 className="text-blue-900 font-semibold mb-2">Oklahoma Minimum Liability Requirements (25/50/25)</h4>
                 <p className="text-blue-800 mb-0">
-                  All drivers must carry minimum liability: ${oklahomaCompliance.minimumCoverage.bodilyInjuryPerPerson.toLocaleString()} bodily injury per person, ${oklahomaCompliance.minimumCoverage.bodilyInjuryPerAccident.toLocaleString()} per accident, ${oklahomaCompliance.minimumCoverage.propertyDamage.toLocaleString()} property damage (25/50/25). Proof of insurance is required to register your vehicle.
+                  All Oklahoma drivers must carry at least ${oklahomaCompliance.minimumCoverage.bodilyInjuryPerPerson.toLocaleString()} bodily injury per person, ${oklahomaCompliance.minimumCoverage.bodilyInjuryPerAccident.toLocaleString()} bodily injury per accident, and ${oklahomaCompliance.minimumCoverage.propertyDamage.toLocaleString()} property damage liability (25/50/25), along with valid proof of insurance.
                 </p>
               </div>
 
-              <h3>Discounts That Lower Your Rate</h3>
+              <h3>Frequently Asked Questions</h3>
+              <div className="space-y-6 not-prose my-6">
+                {faqs.map((faq, index) => (
+                  <div key={index} className="bg-gray-50 p-5 rounded-lg border border-gray-200">
+                    <h4 className="font-semibold text-gray-900 text-lg mb-2">{faq.question}</h4>
+                    <p className="text-gray-700 leading-relaxed">{faq.answer}</p>
+                  </div>
+                ))}
+              </div>
+
+              <h3>Helpful 2026–2027 Oklahoma Car Insurance Guides</h3>
               <ul>
-                <li>Good driver discount (no accidents, no tickets)</li>
-                <li>Bundling home + auto insurance (biggest savings: 15–25%)</li>
-                <li>Usage-based insurance / telematics (pay by miles, driving behavior)</li>
-                <li>Safety features on your vehicle (airbags, anti-theft, etc.)</li>
-                <li>Good credit / credit-based insurance score</li>
-                <li>Auto-pay and paperless billing discounts</li>
-                <li>Professional affiliations (teacher, engineer, etc.)</li>
-                <li>Military or first responder discounts</li>
+                <li>
+                  <Link href="/blog/cheapest-auto-insurance-tulsa-online-quotes-2027" className="text-blue-600 hover:text-blue-700 font-medium">
+                    Cheapest Auto Insurance in Tulsa: How to Compare Online Quotes for 2027
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog/cheap-auto-insurance-no-deposit-low-down-payment-tulsa" className="text-blue-600 hover:text-blue-700 font-medium">
+                    Low Down Payment &amp; &quot;No Deposit&quot; Car Insurance in Tulsa: What Actually Exists
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog/same-day-car-insurance-online-oklahoma" className="text-blue-600 hover:text-blue-700 font-medium">
+                    Same-Day Car Insurance in Oklahoma: How to Get Covered Online Today
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog/cheap-car-insurance-oklahoma-city-and-tulsa-rate-guide" className="text-blue-600 hover:text-blue-700 font-medium">
+                    Cheapest Car Insurance in Oklahoma City &amp; Tulsa: Comparing Metro Rates
+                  </Link>
+                </li>
               </ul>
 
-              <h2>Get Cheap Car Insurance Near You Today</h2>
+              <h2>Compare Cheap Car Insurance Near You Today</h2>
               <p>
-                Stop overpaying for car insurance. Get a free quote from our local agency and compare rates from {carrierCount} carriers. In 2 minutes, you'll see your options and start saving.
+                Get fast online personal auto quotes from {carrierCount} carriers serving Tulsa, Oklahoma City, and communities across Oklahoma—or call <a href={`tel:${agencyConfig.phone.replace(/\D/g, '')}`}>{agencyConfig.phone}</a> to speak with a licensed Oklahoma agent.
               </p>
             </div>
 
             <div className="mt-12 bg-gray-50 rounded-xl p-8 text-center">
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">Find the Cheapest Rate in Your Area</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Compare {carrierCount} Carriers Online</h3>
               <p className="text-gray-600 mb-6">
-                Free quotes from {carrierCount} carriers. No obligation. Takes just 2 minutes.
+                Free 2026–2027 Oklahoma car insurance quotes. No obligation. Licensed Oklahoma agency (#{agencyConfig.oklahomaLicenseNumber}).
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
                   href="/quote"
                   className="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
                 >
-                  Compare Quotes
+                  Start Free Online Quote
                 </Link>
-                <a
-                  href={`tel:${agencyConfig.phone.replace(/\D/g, '')}`}
+                <Link
+                  href="/estimate"
                   className="inline-block bg-white text-blue-600 border-2 border-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
                 >
-                  Call Us Today
-                </a>
+                  Try Rate Estimator
+                </Link>
               </div>
             </div>
 
-            <div className="mt-8 text-sm text-gray-500">
+            <div className="mt-8 text-sm text-gray-500 space-y-2">
               <p>{oklahomaCompliance.disclosures.notAllCarriers}</p>
+              <p>{oklahomaCompliance.disclosures.quoteAccuracy}</p>
             </div>
 
             <div className="mt-8">
               <Link href="/" className="text-blue-600 hover:text-blue-700">
-                ← Back to Home
+                &larr; Back to Home
               </Link>
             </div>
           </div>

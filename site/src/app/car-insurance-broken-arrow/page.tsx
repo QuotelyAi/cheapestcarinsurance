@@ -8,18 +8,20 @@ const slug = 'broken-arrow';
 const driveTime = '15 minutes';
 
 export const metadata: Metadata = {
-  title: `Cheapest Car Insurance ${city}, OK | Free Quotes`,
-  description: `Get the cheapest car insurance rates in ${city}, Oklahoma. Compare ${carrierCount} carriers instantly. Licensed independent agent serving ${city} and ${county} County.`,
+  title: {
+    absolute: `Cheap Car Insurance ${city}, OK (2026–2027) | Quotes`,
+  },
+  description: `Compare ${city}, OK car insurance rates (2026–2027) from ${carrierCount} carriers. Fast online 25/50/25 liability & full coverage quotes from a licensed OK agency.`,
   keywords: [
     `car insurance ${city}`,
     `auto insurance ${city} OK`,
-    `cheap car insurance ${city}`,
+    `cheap car insurance ${city} 2026`,
     `${city} car insurance quotes`,
-    `insurance agents ${city} Oklahoma`,
+    `${city} 25/50/25 liability insurance`,
   ],
   openGraph: {
-    title: `Cheap Car Insurance ${city}, OK | Compare ${carrierCount} Carriers`,
-    description: `Compare car insurance rates in ${city}, Oklahoma from ${carrierCount} carriers.`,
+    title: `Cheap Car Insurance ${city}, OK (2026–2027) | Quotes`,
+    description: `Compare ${city}, OK car insurance rates (2026–2027) from ${carrierCount} carriers. Fast online 25/50/25 liability & full coverage quotes.`,
     type: 'website',
   },
   alternates: {
