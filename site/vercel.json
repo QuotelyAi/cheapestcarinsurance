@@ -1210,11 +1210,6 @@
       "permanent": true
     },
     {
-      "source": "/insights/",
-      "destination": "/blog/insights",
-      "permanent": true
-    },
-    {
       "source": "/tulsa-child-safety-insurance-tips/",
       "destination": "/blog/tulsa-child-safety-insurance-tips",
       "permanent": true
