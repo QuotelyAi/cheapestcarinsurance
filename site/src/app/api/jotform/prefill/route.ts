@@ -9,7 +9,7 @@ interface PrefillData {
   phone?: string;
   smsConsent?: boolean | string;
   sourceWebsite?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 // Extract domain from URL

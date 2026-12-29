@@ -46,24 +46,814 @@
   "redirects": [
     {
       "source": "/",
+      "destination": "https://cheapestcarinsurancetulsa.com/",
+      "statusCode": 301,
       "has": [
         {
           "type": "host",
           "value": "www.cheapestcarinsurancetulsa.com"
         }
-      ],
-      "destination": "https://cheapestcarinsurancetulsa.com/",
-      "statusCode": 301
+      ]
     },
     {
       "source": "/:path*",
+      "destination": "https://cheapestcarinsurancetulsa.com/:path*",
+      "statusCode": 301,
       "has": [
         {
           "type": "host",
           "value": "www.cheapestcarinsurancetulsa.com"
         }
-      ],
-      "destination": "https://cheapestcarinsurancetulsa.com/:path*",
+      ]
+    },
+    {
+      "source": "/sms",
+      "destination": "/sms-terms",
+      "statusCode": 301
+    },
+    {
+      "source": "/sms/",
+      "destination": "/sms-terms",
+      "statusCode": 301
+    },
+    {
+      "source": "/auto-insurance-in-oklahoma",
+      "destination": "/cheap-car-insurance-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/auto-insurance-in-oklahoma/",
+      "destination": "/cheap-car-insurance-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/personal-insurance",
+      "destination": "/coverage",
+      "statusCode": 301
+    },
+    {
+      "source": "/personal-insurance/",
+      "destination": "/coverage",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-services",
+      "destination": "/coverage",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-services/",
+      "destination": "/coverage",
+      "statusCode": 301
+    },
+    {
+      "source": "/remove-vehicle-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/remove-vehicle-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/remove-driver-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/remove-driver-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/workers-compensation-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/workers-compensation-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/workers-comp-quote-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/workers-comp-quote-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/renters-insurance-quote-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/renters-insurance-quote-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/renters-insurance",
+      "destination": "/blog/cheap-renters-and-auto-insurance-bundle-tulsa-ok",
+      "statusCode": 301
+    },
+    {
+      "source": "/renters-insurance/",
+      "destination": "/blog/cheap-renters-and-auto-insurance-bundle-tulsa-ok",
+      "statusCode": 301
+    },
+    {
+      "source": "/professional-liability-quote-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/professional-liability-quote-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/professional-liability-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/professional-liability-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/policy-change-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/policy-change-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/personal-umbrella-quote-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/personal-umbrella-quote-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/personal-umbrella-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/personal-umbrella-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/motorcycle-quote-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/motorcycle-quote-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/motorcycle-insurance",
+      "destination": "/blog/cheap-rv-and-motorcycle-insurance-tulsa-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/motorcycle-insurance/",
+      "destination": "/blog/cheap-rv-and-motorcycle-insurance-tulsa-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/mobile-home-quote-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/mobile-home-quote-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/mobile-home-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mobile-home-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/life-insurance-quote-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/life-insurance-quote-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/landlord-insurance-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/landlord-insurance-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/landlord-dwelling-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/landlord-dwelling-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/individual-and-family-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/individual-and-family-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-insurance-request-form",
+      "destination": "/home-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-insurance-request-form/",
+      "destination": "/home-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/flood-insurance-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/flood-insurance-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/flood-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/flood-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/directors-officers-quote-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/directors-officers-quote-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/directors-officers-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/directors-officers-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/customer-payment-and-claim-center",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/customer-payment-and-claim-center/",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/contractors-quote-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/contractors-quote-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/contractors-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contractors-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/condo-association-quote-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/condo-association-quote-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/condo-association-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/condo-association-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/commercial-umbrella-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/commercial-umbrella-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/commercial-property-quote-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/commercial-property-quote-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/commercial-property-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/commercial-property-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/commercial-auto-insurance-quote-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/commercial-auto-insurance-quote-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/commercial-auto-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/commercial-auto-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/claim-form-request",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/claim-form-request/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/church-insurance-quote-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/church-insurance-quote-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/church-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/church-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/change-of-address-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/change-of-address-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/certificate-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/certificate-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/business-owners-policy",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/business-owners-policy/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/business-insurance-quote-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/business-insurance-quote-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/bonds-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bonds-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bond-quote-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/bond-quote-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/boat-insurance-quote-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/boat-insurance-quote-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/boat-watercraft-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/boat-watercraft-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/autobody-insurance-quote-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/autobody-insurance-quote-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/auto-insurance-quote-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/auto-insurance-quote-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/auto-insurance",
+      "destination": "/coverage",
+      "statusCode": 301
+    },
+    {
+      "source": "/auto-insurance/",
+      "destination": "/coverage",
+      "statusCode": 301
+    },
+    {
+      "source": "/auto-dealership-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/auto-dealership-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/auto-dealer-insurance-quote-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/auto-dealer-insurance-quote-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/auto-body-shop-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/auto-body-shop-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/apartment-building-owners-quote-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/apartment-building-owners-quote-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/apartment-building-owners-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/apartment-building-owners-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/add-driver-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/add-driver-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/add-a-vehicle-request-form",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/add-a-vehicle-request-form/",
+      "destination": "/quote",
+      "statusCode": 301
+    },
+    {
+      "source": "/cheapest-auto-insurance-tulsa",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cheapest-auto-insurance-tulsa/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/technology",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/technology/",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/ok-uninsured-vehicle-program",
+      "destination": "/blog/ok-uninsured-vehicle-program-tulsa",
+      "statusCode": 301
+    },
+    {
+      "source": "/ok-uninsured-vehicle-program/",
+      "destination": "/blog/ok-uninsured-vehicle-program-tulsa",
+      "statusCode": 301
+    },
+    {
+      "source": "/premium-vs-standard-car-insurance",
+      "destination": "/blog/understanding-premium-vs-standard-car-insurance-in-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/premium-vs-standard-car-insurance/",
+      "destination": "/blog/understanding-premium-vs-standard-car-insurance-in-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/what-to-do-after-a-car-accident",
+      "destination": "/blog/what-to-do-after-a-car-accident-a-step-by-step-insurance-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/what-to-do-after-a-car-accident/",
+      "destination": "/blog/what-to-do-after-a-car-accident-a-step-by-step-insurance-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/what-to-do-after-a-car-accident",
+      "destination": "/blog/what-to-do-after-a-car-accident-a-step-by-step-insurance-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/what-to-do-after-a-car-accident/",
+      "destination": "/blog/what-to-do-after-a-car-accident-a-step-by-step-insurance-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/updating-your-car-insurance-policy-following-significant-life-events-2",
+      "destination": "/blog/updating-your-car-insurance-policy-following-significant-life-events",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/updating-your-car-insurance-policy-following-significant-life-events-2/",
+      "destination": "/blog/updating-your-car-insurance-policy-following-significant-life-events",
+      "statusCode": 301
+    },
+    {
+      "source": "/updating-your-car-insurance-policy-following-significant-life-events-2",
+      "destination": "/blog/updating-your-car-insurance-policy-following-significant-life-events",
+      "statusCode": 301
+    },
+    {
+      "source": "/updating-your-car-insurance-policy-following-significant-life-events-2/",
+      "destination": "/blog/updating-your-car-insurance-policy-following-significant-life-events",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/why-every-oklahoman-needs-quality-car-insurance-2",
+      "destination": "/blog/why-every-oklahoman-needs-quality-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/why-every-oklahoman-needs-quality-car-insurance-2/",
+      "destination": "/blog/why-every-oklahoman-needs-quality-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/why-every-oklahoman-needs-quality-car-insurance-2",
+      "destination": "/blog/why-every-oklahoman-needs-quality-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/why-every-oklahoman-needs-quality-car-insurance-2/",
+      "destination": "/blog/why-every-oklahoman-needs-quality-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/understanding-car-insurance",
+      "destination": "/blog/understanding-car-insurance-a-guide-to-safe-auto-coverage-options",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/understanding-car-insurance/",
+      "destination": "/blog/understanding-car-insurance-a-guide-to-safe-auto-coverage-options",
+      "statusCode": 301
+    },
+    {
+      "source": "/understanding-car-insurance",
+      "destination": "/blog/understanding-car-insurance-a-guide-to-safe-auto-coverage-options",
+      "statusCode": 301
+    },
+    {
+      "source": "/understanding-car-insurance/",
+      "destination": "/blog/understanding-car-insurance-a-guide-to-safe-auto-coverage-options",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/financial-security-in-insurance",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/financial-security-in-insurance/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/financial-security-in-insurance",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/financial-security-in-insurance/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/insights",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/insights/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/tulsa-child-safety-insurance-tips",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/tulsa-child-safety-insurance-tips/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/tulsa-child-safety-insurance-tips",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/tulsa-child-safety-insurance-tips/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/child-safety-driving-with-babies",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/child-safety-driving-with-babies/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/child-safety-driving-with-babies",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/child-safety-driving-with-babies/",
+      "destination": "/blog",
       "statusCode": 301
     },
     {
@@ -78,6 +868,11 @@
     },
     {
       "source": "/blog/ezlynx-ams-crm-rater-a-practical-breakdown-for-independent-insurance-agencies",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ezlynx-ams-crm-rater-a-practical-breakdown-for-independent-insurance-agencies/",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
     },
@@ -97,6 +892,11 @@
       "statusCode": 301
     },
     {
+      "source": "/blog/auto-and-home-insurance-rater-software-compare-quotes-save-time-and-boost-agency-efficiency/",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
       "source": "/auto-and-home-insurance-rater-software-compare-quotes-save-time-and-boost-agency-efficiency",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
@@ -108,6 +908,11 @@
     },
     {
       "source": "/blog/maximize-cost-savings-with-ai-automation-in-insurance-how-to-reduce-costs-and-boost-efficiency",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/maximize-cost-savings-with-ai-automation-in-insurance-how-to-reduce-costs-and-boost-efficiency/",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
     },
@@ -127,6 +932,11 @@
       "statusCode": 301
     },
     {
+      "source": "/blog/comprehensive-guide-to-comparative-rating-software-for-independent-insurance-agents/",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
       "source": "/comprehensive-guide-to-comparative-rating-software-for-independent-insurance-agents",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
@@ -138,6 +948,11 @@
     },
     {
       "source": "/blog/what-are-the-key-benefits-of-ai-automation-in-insurance",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/what-are-the-key-benefits-of-ai-automation-in-insurance/",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
     },
@@ -157,6 +972,11 @@
       "statusCode": 301
     },
     {
+      "source": "/blog/ai-solutions-transforming-insurance-industry-challenges-how-artificial-intelligence-enhances-claims-underwriting-risk-management-and-customer-experience/",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
       "source": "/ai-solutions-transforming-insurance-industry-challenges-how-artificial-intelligence-enhances-claims-underwriting-risk-management-and-customer-experience",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
@@ -168,6 +988,11 @@
     },
     {
       "source": "/blog/ai-automation-benefits-in-insurance-software-how-ai-enhances-efficiency-accuracy-and-customer-experience",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-automation-benefits-in-insurance-software-how-ai-enhances-efficiency-accuracy-and-customer-experience/",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
     },
@@ -187,6 +1012,11 @@
       "statusCode": 301
     },
     {
+      "source": "/blog/how-ai-solutions-transform-efficiency-in-insurance-software-for-independent-agents-and-agencies/",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
       "source": "/how-ai-solutions-transform-efficiency-in-insurance-software-for-independent-agents-and-agencies",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
@@ -198,6 +1028,11 @@
     },
     {
       "source": "/blog/ai-automation-advantages-transforming-insurance-operations",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-automation-advantages-transforming-insurance-operations/",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
     },
@@ -217,6 +1052,11 @@
       "statusCode": 301
     },
     {
+      "source": "/blog/why-ai-driven-insurance-software-outperforms-traditional-methods/",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
       "source": "/why-ai-driven-insurance-software-outperforms-traditional-methods",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
@@ -228,6 +1068,11 @@
     },
     {
       "source": "/blog/ai-in-insurance-how-its-revolutionizing-agencies-and-operations",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-in-insurance-how-its-revolutionizing-agencies-and-operations/",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
     },
@@ -247,6 +1092,11 @@
       "statusCode": 301
     },
     {
+      "source": "/blog/ezlynx-ams-crm-rater/",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
       "source": "/ezlynx-ams-crm-rater",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
@@ -258,6 +1108,11 @@
     },
     {
       "source": "/blog/how-ai-automation-transforms-cost-efficiency-in-insurance-key-benefits-and-implementation-strategies",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-ai-automation-transforms-cost-efficiency-in-insurance-key-benefits-and-implementation-strategies/",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
     },
@@ -277,6 +1132,11 @@
       "statusCode": 301
     },
     {
+      "source": "/blog/gail-insurtech-platform-how-ai-empowers-independent-insurance-agents-to-boost-sales-and-efficiency/",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
       "source": "/gail-insurtech-platform-how-ai-empowers-independent-insurance-agents-to-boost-sales-and-efficiency",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
@@ -288,6 +1148,11 @@
     },
     {
       "source": "/blog/modernize-insurance-agencies-with-quotelys-insurtech-operating-system-2",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/modernize-insurance-agencies-with-quotelys-insurtech-operating-system-2/",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
     },
@@ -307,6 +1172,11 @@
       "statusCode": 301
     },
     {
+      "source": "/blog/why-ai-is-making-legacy-insurance-raters-obsolete/",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
       "source": "/why-ai-is-making-legacy-insurance-raters-obsolete",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
@@ -318,6 +1188,11 @@
     },
     {
       "source": "/blog/the-quotely-ai-revolution-1-37-hour-vs-15-hour-staff",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/the-quotely-ai-revolution-1-37-hour-vs-15-hour-staff/",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
     },
@@ -337,6 +1212,11 @@
       "statusCode": 301
     },
     {
+      "source": "/blog/modernize-insurance-agencies-with-quotelys-insurtech-operating-system/",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
       "source": "/modernize-insurance-agencies-with-quotelys-insurtech-operating-system",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
@@ -348,6 +1228,11 @@
     },
     {
       "source": "/blog/insurance-agent-platform-how-to-boost-agency-productivity-and-operational-intelligence",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/insurance-agent-platform-how-to-boost-agency-productivity-and-operational-intelligence/",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
     },
@@ -367,6 +1252,11 @@
       "statusCode": 301
     },
     {
+      "source": "/blog/your-ultimate-guide-to-insurance-agency-management-systems-features-benefits-and-solutions-for-agents/",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
       "source": "/your-ultimate-guide-to-insurance-agency-management-systems-features-benefits-and-solutions-for-agents",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
@@ -378,6 +1268,11 @@
     },
     {
       "source": "/blog/ai-automation-benefits-for-efficiency-in-insurance-how-ai-enhances-operations-accuracy-and-customer-experience",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/ai-automation-benefits-for-efficiency-in-insurance-how-ai-enhances-operations-accuracy-and-customer-experience/",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
     },
@@ -397,6 +1292,11 @@
       "statusCode": 301
     },
     {
+      "source": "/blog/quotely-founder-dustin-wyzard-tulsa/",
+      "destination": "https://tryquotely.com/blog",
+      "statusCode": 301
+    },
+    {
       "source": "/quotely-founder-dustin-wyzard-tulsa",
       "destination": "https://tryquotely.com/blog",
       "statusCode": 301
@@ -408,939 +1308,1218 @@
     },
     {
       "source": "/contact/",
-      "destination": "/about",
-      "permanent": true
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "statusCode": 301
     },
     {
       "source": "/contact-us/",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us",
       "destination": "/about",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/about-us/",
       "destination": "/about",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/268-2",
+      "destination": "/blog/understanding-car-insurance-a-guide-to-safe-auto-coverage-options",
+      "statusCode": 301
     },
     {
       "source": "/268-2/",
-      "destination": "/blog/understanding-car-insurance",
-      "permanent": true
+      "destination": "/blog/understanding-car-insurance-a-guide-to-safe-auto-coverage-options",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-insurance/tulsa-best-car-insurance",
+      "destination": "/blog/tulsa-best-car-insurance",
+      "statusCode": 301
     },
     {
       "source": "/save-money-insurance/tulsa-best-car-insurance/",
       "destination": "/blog/tulsa-best-car-insurance",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/everything-you-must-know-about-auto-insurance-in-oklahoma",
+      "destination": "/oklahoma-car-insurance-guide",
+      "statusCode": 301
     },
     {
       "source": "/everything-you-must-know-about-auto-insurance-in-oklahoma/",
       "destination": "/oklahoma-car-insurance-guide",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/child-safety-on-the-road-best-practices-for-driving-with-babies",
+      "destination": "/blog",
+      "statusCode": 301
     },
     {
       "source": "/child-safety-on-the-road-best-practices-for-driving-with-babies/",
-      "destination": "/blog/child-safety-driving-with-babies",
-      "permanent": true
+      "destination": "/blog",
+      "statusCode": 301
     },
     {
       "source": "/blog/insights/page/:page*",
       "destination": "/blog",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-insights",
+      "destination": "/blog",
+      "statusCode": 301
     },
     {
       "source": "/blog-insights/",
       "destination": "/blog",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/blog-insights",
+      "destination": "/blog",
+      "statusCode": 301
     },
     {
       "source": "/blog/blog-insights/",
       "destination": "/blog",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/insights/",
-      "destination": "/blog",
-      "permanent": true
+      "source": "/auto-quote",
+      "destination": "/quote",
+      "statusCode": 301
     },
     {
       "source": "/auto-quote/",
       "destination": "/quote",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/cheapest-car-insurance",
+      "destination": "/",
+      "statusCode": 301
     },
     {
       "source": "/cheapest-car-insurance/",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/tulsa-car-insurance",
+      "destination": "/",
+      "statusCode": 301
     },
     {
       "source": "/tulsa-car-insurance/",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/car-insurance-quality-coverage-low-cost",
+      "destination": "/",
+      "statusCode": 301
     },
     {
       "source": "/car-insurance-quality-coverage-low-cost/",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/the-beginners-guide-to-buying-auto-insurance",
+      "destination": "/blog",
+      "statusCode": 301
     },
     {
       "source": "/the-beginners-guide-to-buying-auto-insurance/",
       "destination": "/blog",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/contact/privacy-policy-cheapest-car-insurance",
+      "destination": "/privacy",
+      "statusCode": 301
     },
     {
       "source": "/contact/privacy-policy-cheapest-car-insurance/",
       "destination": "/privacy",
-      "permanent": true
-    },
-    {
-      "source": "/contact-us/privacy-policy-cheapest-car-insurance/",
-      "destination": "/privacy",
-      "permanent": true
-    },
-    {
-      "source": "/privacy-policy/",
-      "destination": "/privacy",
-      "permanent": true
-    },
-    {
-      "source": "/privacy-policy-cheapest-car-insurance/",
-      "destination": "/privacy",
-      "permanent": true
-    },
-    {
-      "source": "/savemoney/",
-      "destination": "/blog/save-money-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/save-money-insurance/",
-      "destination": "/blog/save-money-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/save-money-insurance/guide-to-cheaper-auto-insurance-in-oklahoma/",
-      "destination": "/blog/save-money-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/save-money-insurance/save-money-insurance-progressive-auto-insurance/",
-      "destination": "/progressive-car-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/save-money-insurance/3-1uved/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/save-money-insurance/save-money-insurance-3-1uved-vehicle-enforcement/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/save-money-insurance/cheapestcarinsurancetulsa-savemoneyinsurance-essential-car-insurance-tips-for-new-teen-drivers/",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
-      "source": "/https-cheapestcarinsurancetulsa-com/guide-to-auto-insurance-in-oklahoma/",
-      "destination": "/oklahoma-car-insurance-guide",
-      "permanent": true
-    },
-    {
-      "source": "/https-cheapestcarinsurancetulsa-com/guide-to-cheaper-auto-insurance-in-oklahoma/",
-      "destination": "/blog/save-money-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/https-cheapestcarinsurancetulsa-com/:path*",
-      "destination": "/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/elementor-260/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/hey-what-are-you-waiting-for-come-and-enjoy-the-cheapest-car-autoshop/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/world-cheapest-car-autoshop/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/wp-sitemap.xml",
-      "destination": "/sitemap.xml",
-      "permanent": true
-    },
-    {
-      "source": "/wp-sitemap-:path*",
-      "destination": "/sitemap.xml",
-      "permanent": true
-    },
-    {
-      "source": "/sitemap_index.xml",
-      "destination": "/sitemap.xml",
-      "permanent": true
-    },
-    {
-      "source": "/feed/",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
-      "source": "/feed/:path*",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
-      "source": "/rss/",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
-      "source": "/rss.xml",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
-      "source": "/atom.xml",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
-      "source": "/category/:slug/",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
-      "source": "/category/:slug/:path*",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
-      "source": "/tag/:slug/",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
-      "source": "/tag/:slug/:path*",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
-      "source": "/author/:slug/",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/author/:slug/:path*",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/wp-admin/:path*",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/wp-login.php",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/xmlrpc.php",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/wp-json/:path*",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/auto-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/auto-insurance-in-oklahoma/",
-      "destination": "/oklahoma-car-insurance-guide",
-      "permanent": true
-    },
-    {
-      "source": "/personal-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/our-services/",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/auto-insurance-quote-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/home-insurance-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/boat-insurance-quote-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/motorcycle-quote-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/flood-insurance-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/renters-insurance-quote-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/landlord-insurance-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/mobile-home-quote-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/personal-umbrella-quote-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/life-insurance-quote-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/business-insurance-quote-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/commercial-auto-insurance-quote-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/commercial-property-quote-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/contractors-quote-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/professional-liability-quote-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/workers-comp-quote-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/auto-dealer-insurance-quote-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/autobody-insurance-quote-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/apartment-building-owners-quote-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/condo-association-quote-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/church-insurance-quote-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/bond-quote-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/directors-officers-quote-request-form/",
-      "destination": "/quote",
-      "permanent": true
-    },
-    {
-      "source": "/add-a-vehicle-request-form/",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/add-driver-request-form/",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/remove-vehicle-request-form/",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/remove-driver-request-form/",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/change-of-address-request-form/",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/policy-change-request-form/",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/certificate-request-form/",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/claim-form-request/",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/customer-payment-and-claim-center/",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/survey/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/boat-watercraft-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/flood-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/landlord-dwelling-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/mobile-home-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/motorcycle-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/personal-umbrella-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/renters-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/individual-and-family-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/apartment-building-owners-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/auto-dealership-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/business-owners-policy/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/commercial-auto-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/commercial-umbrella-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/contractors-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/professional-liability-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/auto-body-shop-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/bonds-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/church-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/commercial-property-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/condo-association-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/directors-officers-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/workers-compensation-insurance/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/my-account/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/my-cart/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/checkout/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/refund_returns/",
-      "destination": "/terms",
-      "permanent": true
-    },
-    {
-      "source": "/factors-that-affect-your-car-insurance-premium/",
-      "destination": "/blog/factors-that-affect-your-car-insurance-premium",
-      "permanent": true
-    },
-    {
-      "source": "/types-of-car-insurance-coverage-explained/",
-      "destination": "/blog/types-of-car-insurance-coverage-explained",
-      "permanent": true
-    },
-    {
-      "source": "/understanding-the-basics-of-car-insurance/",
-      "destination": "/blog/understanding-the-basics-of-car-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/why-comprehensive-coverage-is-a-must-for-tulsas-storm-season/",
-      "destination": "/blog/why-comprehensive-coverage-is-a-must-for-tulsas-storm-season",
-      "permanent": true
-    },
-    {
-      "source": "/why-tulsa-drivers-should-consider-uninsured-motorist-coverage/",
-      "destination": "/blog/why-tulsa-drivers-should-consider-uninsured-motorist-coverage",
-      "permanent": true
-    },
-    {
-      "source": "/tulsa-teen-drivers-tips-for-affordable-car-insurance/",
-      "destination": "/blog/tulsa-teen-drivers-tips-for-affordable-car-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/save-big-by-bundling-home-and-auto-insurance-in-tulsa/",
-      "destination": "/blog/save-big-by-bundling-home-and-auto-insurance-in-tulsa",
-      "permanent": true
-    },
-    {
-      "source": "/10-common-mistakes-tulsa-drivers-make-when-buying-auto-insurance/",
-      "destination": "/blog/10-common-mistakes-tulsa-drivers-make-when-buying-auto-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/auto-insurance-strategies-for-extreme-weather-preparedness/",
-      "destination": "/blog/auto-insurance-strategies-for-extreme-weather-preparedness",
-      "permanent": true
-    },
-    {
-      "source": "/how-cars-and-trucks-alter-insurance-premiums-in-tulsa/",
-      "destination": "/blog/how-cars-and-trucks-alter-insurance-premiums-in-tulsa",
-      "permanent": true
-    },
-    {
-      "source": "/understanding-how-to-file-an-auto-insurance-claim/",
-      "destination": "/blog/understanding-how-to-file-an-auto-insurance-claim",
-      "permanent": true
-    },
-    {
-      "source": "/tips-on-how-to-save-on-car-insurance-in-tulsa-easily/",
-      "destination": "/blog/tips-on-how-to-save-on-car-insurance-in-tulsa-easily",
-      "permanent": true
-    },
-    {
-      "source": "/comparing-full-coverage-vs-liability-insurance-for-oklahoma-drivers/",
-      "destination": "/blog/comparing-full-coverage-vs-liability-insurance-for-oklahoma-drivers",
-      "permanent": true
-    },
-    {
-      "source": "/top-ways-tulsa-drivers-can-save-on-their-car-insurance/",
-      "destination": "/blog/top-ways-tulsa-drivers-can-save-on-their-car-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/buying-auto-insurance-guide/",
-      "destination": "/blog/buying-auto-insurance-guide",
-      "permanent": true
-    },
-    {
-      "source": "/3-7equity-auto-insurance/",
-      "destination": "/blog/3-7equity-auto-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/car-insurance-in-oklahoma/",
-      "destination": "/blog/car-insurance-in-oklahoma",
-      "permanent": true
-    },
-    {
-      "source": "/is-online-car-insurance-safe-what-you-should-know-before-buying-in-tulsa-oklahoma/",
-      "destination": "/blog/is-online-car-insurance-safe-what-you-should-know-before-buying-in-tulsa-oklahoma",
-      "permanent": true
-    },
-    {
-      "source": "/save-money-on-car-insurance/",
-      "destination": "/blog/save-money-on-car-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/what-to-do-after-a-car-accident/",
-      "destination": "/blog/what-to-do-after-a-car-accident",
-      "permanent": true
-    },
-    {
-      "source": "/cheapest-renters-insurance/",
-      "destination": "/blog/cheapest-renters-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/affordable-car-insurance-oklahoma/",
-      "destination": "/blog/affordable-car-insurance-oklahoma",
-      "permanent": true
-    },
-    {
-      "source": "/oklahoma-auto-insurance-guide/",
-      "destination": "/oklahoma-car-insurance-guide",
-      "permanent": true
-    },
-    {
-      "source": "/updating-your-car-insurance-policy-following-significant-life-events-2/",
-      "destination": "/blog/updating-your-car-insurance-policy-following-significant-life-events-2",
-      "permanent": true
-    },
-    {
-      "source": "/why-oklahoma-city-drivers-need-comprehensive-car-insurance-coverage/",
-      "destination": "/blog/why-oklahoma-city-drivers-need-comprehensive-car-insurance-coverage",
-      "permanent": true
-    },
-    {
-      "source": "/https-cheapestcarinsurancetulsa-com-top-10-reliable-cars-for-every-budget-in-tulsa/",
-      "destination": "/blog/https-cheapestcarinsurancetulsa-com-top-10-reliable-cars-for-every-budget-in-tulsa",
-      "permanent": true
-    },
-    {
-      "source": "/understanding-car-insurance-a-guide-to-safe-auto-coverage-options/",
-      "destination": "/blog/understanding-car-insurance-a-guide-to-safe-auto-coverage-options",
-      "permanent": true
-    },
-    {
-      "source": "/how-to-drive-down-car-insurance-premiums-in-oklahoma-affordable-car-insurance-tips-this-2024/",
-      "destination": "/blog/how-to-drive-down-car-insurance-premiums-in-oklahoma-affordable-car-insurance-tips-this-2024",
-      "permanent": true
-    },
-    {
-      "source": "/finding-the-ideal-age-for-maximum-car-insurance-savings-in-oklahoma-city/",
-      "destination": "/blog/finding-the-ideal-age-for-maximum-car-insurance-savings-in-oklahoma-city",
-      "permanent": true
-    },
-    {
-      "source": "/understanding-premium-vs-standard-car-insurance-in-oklahoma/",
-      "destination": "/blog/understanding-premium-vs-standard-car-insurance-in-oklahoma",
-      "permanent": true
-    },
-    {
-      "source": "/teen-insure-tips/",
-      "destination": "/blog/teen-insure-tips",
-      "permanent": true
-    },
-    {
-      "source": "/navigating-oklahoma-roads-a-comprehensive-guide-to-driving-and-car-insurance-in-ok/",
-      "destination": "/blog/navigating-oklahoma-roads-a-comprehensive-guide-to-driving-and-car-insurance-in-ok",
-      "permanent": true
-    },
-    {
-      "source": "/ok/",
-      "destination": "/blog/ok",
-      "permanent": true
-    },
-    {
-      "source": "/affordable-auto-insurance-secure-low-rates-in-tulsa-oklahoma/",
-      "destination": "/blog/affordable-auto-insurance-secure-low-rates-in-tulsa-oklahoma",
-      "permanent": true
-    },
-    {
-      "source": "/find-the-best-car-insurance-in-tulsa-oklahoma-a-comprehensive-guide/",
-      "destination": "/blog/find-the-best-car-insurance-in-tulsa-oklahoma-a-comprehensive-guide",
-      "permanent": true
-    },
-    {
-      "source": "/how-to-calculate-your-car-insurance-premiums-a-comprehensive-guide/",
-      "destination": "/blog/how-to-calculate-your-car-insurance-premiums-a-comprehensive-guide",
-      "permanent": true
-    },
-    {
-      "source": "/tulsa-best-car-insurance/",
-      "destination": "/blog/tulsa-best-car-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/comprehensive-guide-to-car-insurance-in-tulsa-oklahoma/",
-      "destination": "/blog/comprehensive-guide-to-car-insurance-in-tulsa-oklahoma",
-      "permanent": true
-    },
-    {
-      "source": "/evaluating-full-coverage-car-insurance-benefits-and-considerations/",
-      "destination": "/blog/evaluating-full-coverage-car-insurance-benefits-and-considerations",
-      "permanent": true
-    },
-    {
-      "source": "/is-your-car-properly-insured/",
-      "destination": "/blog/is-your-car-properly-insured",
-      "permanent": true
-    },
-    {
-      "source": "/updating-your-car-insurance-policy-following-significant-life-events/",
-      "destination": "/blog/updating-your-car-insurance-policy-following-significant-life-events",
-      "permanent": true
-    },
-    {
-      "source": "/navigating-car-accidents-insured-vs-uninsured-car-owners-in-the-us/",
-      "destination": "/blog/navigating-car-accidents-insured-vs-uninsured-car-owners-in-the-us",
-      "permanent": true
-    },
-    {
-      "source": "/the-impact-of-credit-scores-on-auto-insurance-premiums/",
-      "destination": "/blog/the-impact-of-credit-scores-on-auto-insurance-premiums",
-      "permanent": true
-    },
-    {
-      "source": "/why-every-oklahoman-needs-quality-car-insurance-2/",
-      "destination": "/blog/why-every-oklahoman-needs-quality-car-insurance-2",
-      "permanent": true
-    },
-    {
-      "source": "/full-coverage-car-insurance-2024/",
-      "destination": "/blog/full-coverage-car-insurance-2024",
-      "permanent": true
-    },
-    {
-      "source": "/navigating-the-claims-process-for-totaled-vehicles/",
-      "destination": "/blog/navigating-the-claims-process-for-totaled-vehicles",
-      "permanent": true
-    },
-    {
-      "source": "/understanding-car-insurance/",
-      "destination": "/blog/understanding-car-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/why-every-oklahoman-needs-quality-car-insurance/",
-      "destination": "/blog/why-every-oklahoman-needs-quality-car-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/new-driver-essential-car-insurance-tips-for-2024/",
-      "destination": "/blog/new-driver-essential-car-insurance-tips-for-2024",
-      "permanent": true
-    },
-    {
-      "source": "/financial-security-in-insurance/",
-      "destination": "/blog/financial-security-in-insurance",
-      "permanent": true
-    },
-    {
-      "source": "/cheaper-auto-insurance-oklahoma/",
-      "destination": "/blog/cheaper-auto-insurance-oklahoma",
-      "permanent": true
-    },
-    {
-      "source": "/tulsa-child-safety-insurance-tips/",
-      "destination": "/blog/tulsa-child-safety-insurance-tips",
-      "permanent": true
-    },
-    {
-      "source": "/comparing-auto-insurance-costs-tulsa-vs-major-cities/",
-      "destination": "/blog/comparing-auto-insurance-costs-tulsa-vs-major-cities",
-      "permanent": true
-    },
-    {
-      "source": "/child-safety-driving-with-babies/",
-      "destination": "/blog/child-safety-driving-with-babies",
-      "permanent": true
-    },
-    {
-      "source": "/cdn-cgi/l/email-protection",
-      "destination": "/about",
-      "permanent": false
-    },
-    {
-      "source": "/cdn-cgi/:path*",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/evaluating-full-coverage-car-insurance-benefits-and-considerations",
-      "destination": "/blog/evaluating-full-coverage-car-insurance-benefits-and-considerations",
-      "permanent": true
-    },
-    {
-      "source": "/guide-to-auto-insurance-in-oklahoma",
-      "destination": "/oklahoma-car-insurance-guide",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/contact-us/privacy-policy-cheapest-car-insurance",
       "destination": "/privacy",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/comparing-auto-insurance-costs-tulsa-vs-major-cities",
-      "destination": "/blog/comparing-auto-insurance-costs-tulsa-vs-major-cities",
-      "permanent": true
+      "source": "/contact-us/privacy-policy-cheapest-car-insurance/",
+      "destination": "/privacy",
+      "statusCode": 301
     },
     {
-      "source": "/child-safety-on-the-road-best-practices-for-driving-with-babies",
-      "destination": "/blog/child-safety-driving-with-babies",
-      "permanent": true
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "statusCode": 301
     },
     {
-      "source": "/discounts",
-      "destination": "/quote",
-      "permanent": true
+      "source": "/privacy-policy/",
+      "destination": "/privacy",
+      "statusCode": 301
     },
     {
-      "source": "/sr22-insurance",
-      "destination": "/quote",
-      "permanent": true
+      "source": "/privacy-policy-cheapest-car-insurance",
+      "destination": "/privacy",
+      "statusCode": 301
     },
     {
-      "source": "/multi-car-discount",
-      "destination": "/quote",
-      "permanent": true
+      "source": "/privacy-policy-cheapest-car-insurance/",
+      "destination": "/privacy",
+      "statusCode": 301
     },
     {
       "source": "/savemoney",
       "destination": "/blog/save-money-insurance",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/268-2",
-      "destination": "/blog/understanding-car-insurance",
-      "permanent": true
+      "source": "/savemoney/",
+      "destination": "/blog/save-money-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-insurance",
+      "destination": "/blog/save-money-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-insurance/",
+      "destination": "/blog/save-money-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-insurance/guide-to-cheaper-auto-insurance-in-oklahoma",
+      "destination": "/blog/save-money-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-insurance/guide-to-cheaper-auto-insurance-in-oklahoma/",
+      "destination": "/blog/save-money-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-insurance/save-money-insurance-progressive-auto-insurance",
+      "destination": "/progressive-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-insurance/save-money-insurance-progressive-auto-insurance/",
+      "destination": "/progressive-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-insurance/3-1uved",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-insurance/3-1uved/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-insurance/save-money-insurance-3-1uved-vehicle-enforcement",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-insurance/save-money-insurance-3-1uved-vehicle-enforcement/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-insurance/cheapestcarinsurancetulsa-savemoneyinsurance-essential-car-insurance-tips-for-new-teen-drivers",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-insurance/cheapestcarinsurancetulsa-savemoneyinsurance-essential-car-insurance-tips-for-new-teen-drivers/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/https-cheapestcarinsurancetulsa-com/guide-to-auto-insurance-in-oklahoma",
+      "destination": "/oklahoma-car-insurance-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/https-cheapestcarinsurancetulsa-com/guide-to-auto-insurance-in-oklahoma/",
+      "destination": "/oklahoma-car-insurance-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/https-cheapestcarinsurancetulsa-com/guide-to-cheaper-auto-insurance-in-oklahoma",
+      "destination": "/blog/save-money-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/https-cheapestcarinsurancetulsa-com/guide-to-cheaper-auto-insurance-in-oklahoma/",
+      "destination": "/blog/save-money-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/https-cheapestcarinsurancetulsa-com/:path*",
+      "destination": "/:path*",
+      "statusCode": 301
     },
     {
       "source": "/elementor-260",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/elementor-260/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hey-what-are-you-waiting-for-come-and-enjoy-the-cheapest-car-autoshop",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hey-what-are-you-waiting-for-come-and-enjoy-the-cheapest-car-autoshop/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/world-cheapest-car-autoshop",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/world-cheapest-car-autoshop/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap-:path*",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed/:path*",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/rss",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/rss/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/rss.xml",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/atom.xml",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/:slug",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/:slug/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/:slug/:path*",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/:slug",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/:slug/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/:slug/:path*",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/:slug",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/:slug/",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/:slug/:path*",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-admin/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-login.php",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/xmlrpc.php",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-json/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/survey",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/survey/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/my-account",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/my-account/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/my-cart",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/my-cart/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/refund_returns",
+      "destination": "/terms",
+      "statusCode": 301
+    },
+    {
+      "source": "/refund_returns/",
+      "destination": "/terms",
+      "statusCode": 301
+    },
+    {
+      "source": "/factors-that-affect-your-car-insurance-premium",
+      "destination": "/blog/factors-that-affect-your-car-insurance-premium",
+      "statusCode": 301
+    },
+    {
+      "source": "/factors-that-affect-your-car-insurance-premium/",
+      "destination": "/blog/factors-that-affect-your-car-insurance-premium",
+      "statusCode": 301
+    },
+    {
+      "source": "/types-of-car-insurance-coverage-explained",
+      "destination": "/blog/types-of-car-insurance-coverage-explained",
+      "statusCode": 301
+    },
+    {
+      "source": "/types-of-car-insurance-coverage-explained/",
+      "destination": "/blog/types-of-car-insurance-coverage-explained",
+      "statusCode": 301
+    },
+    {
+      "source": "/understanding-the-basics-of-car-insurance",
+      "destination": "/blog/understanding-the-basics-of-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/understanding-the-basics-of-car-insurance/",
+      "destination": "/blog/understanding-the-basics-of-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/why-comprehensive-coverage-is-a-must-for-tulsas-storm-season",
+      "destination": "/blog/why-comprehensive-coverage-is-a-must-for-tulsas-storm-season",
+      "statusCode": 301
+    },
+    {
+      "source": "/why-comprehensive-coverage-is-a-must-for-tulsas-storm-season/",
+      "destination": "/blog/why-comprehensive-coverage-is-a-must-for-tulsas-storm-season",
+      "statusCode": 301
+    },
+    {
+      "source": "/why-tulsa-drivers-should-consider-uninsured-motorist-coverage",
+      "destination": "/blog/why-tulsa-drivers-should-consider-uninsured-motorist-coverage",
+      "statusCode": 301
+    },
+    {
+      "source": "/why-tulsa-drivers-should-consider-uninsured-motorist-coverage/",
+      "destination": "/blog/why-tulsa-drivers-should-consider-uninsured-motorist-coverage",
+      "statusCode": 301
+    },
+    {
+      "source": "/tulsa-teen-drivers-tips-for-affordable-car-insurance",
+      "destination": "/blog/tulsa-teen-drivers-tips-for-affordable-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/tulsa-teen-drivers-tips-for-affordable-car-insurance/",
+      "destination": "/blog/tulsa-teen-drivers-tips-for-affordable-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-big-by-bundling-home-and-auto-insurance-in-tulsa",
+      "destination": "/blog/save-big-by-bundling-home-and-auto-insurance-in-tulsa",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-big-by-bundling-home-and-auto-insurance-in-tulsa/",
+      "destination": "/blog/save-big-by-bundling-home-and-auto-insurance-in-tulsa",
+      "statusCode": 301
+    },
+    {
+      "source": "/10-common-mistakes-tulsa-drivers-make-when-buying-auto-insurance",
+      "destination": "/blog/10-common-mistakes-tulsa-drivers-make-when-buying-auto-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/10-common-mistakes-tulsa-drivers-make-when-buying-auto-insurance/",
+      "destination": "/blog/10-common-mistakes-tulsa-drivers-make-when-buying-auto-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/auto-insurance-strategies-for-extreme-weather-preparedness",
+      "destination": "/blog/auto-insurance-strategies-for-extreme-weather-preparedness",
+      "statusCode": 301
+    },
+    {
+      "source": "/auto-insurance-strategies-for-extreme-weather-preparedness/",
+      "destination": "/blog/auto-insurance-strategies-for-extreme-weather-preparedness",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-cars-and-trucks-alter-insurance-premiums-in-tulsa",
+      "destination": "/blog/how-cars-and-trucks-alter-insurance-premiums-in-tulsa",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-cars-and-trucks-alter-insurance-premiums-in-tulsa/",
+      "destination": "/blog/how-cars-and-trucks-alter-insurance-premiums-in-tulsa",
+      "statusCode": 301
+    },
+    {
+      "source": "/understanding-how-to-file-an-auto-insurance-claim",
+      "destination": "/blog/understanding-how-to-file-an-auto-insurance-claim",
+      "statusCode": 301
+    },
+    {
+      "source": "/understanding-how-to-file-an-auto-insurance-claim/",
+      "destination": "/blog/understanding-how-to-file-an-auto-insurance-claim",
+      "statusCode": 301
+    },
+    {
+      "source": "/tips-on-how-to-save-on-car-insurance-in-tulsa-easily",
+      "destination": "/blog/tips-on-how-to-save-on-car-insurance-in-tulsa-easily",
+      "statusCode": 301
+    },
+    {
+      "source": "/tips-on-how-to-save-on-car-insurance-in-tulsa-easily/",
+      "destination": "/blog/tips-on-how-to-save-on-car-insurance-in-tulsa-easily",
+      "statusCode": 301
+    },
+    {
+      "source": "/comparing-full-coverage-vs-liability-insurance-for-oklahoma-drivers",
+      "destination": "/blog/comparing-full-coverage-vs-liability-insurance-for-oklahoma-drivers",
+      "statusCode": 301
+    },
+    {
+      "source": "/comparing-full-coverage-vs-liability-insurance-for-oklahoma-drivers/",
+      "destination": "/blog/comparing-full-coverage-vs-liability-insurance-for-oklahoma-drivers",
+      "statusCode": 301
+    },
+    {
+      "source": "/top-ways-tulsa-drivers-can-save-on-their-car-insurance",
+      "destination": "/blog/top-ways-tulsa-drivers-can-save-on-their-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/top-ways-tulsa-drivers-can-save-on-their-car-insurance/",
+      "destination": "/blog/top-ways-tulsa-drivers-can-save-on-their-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/buying-auto-insurance-guide",
+      "destination": "/blog/buying-auto-insurance-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/buying-auto-insurance-guide/",
+      "destination": "/blog/buying-auto-insurance-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/3-7equity-auto-insurance",
+      "destination": "/blog/3-7equity-auto-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/3-7equity-auto-insurance/",
+      "destination": "/blog/3-7equity-auto-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/car-insurance-in-oklahoma",
+      "destination": "/blog/car-insurance-in-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/car-insurance-in-oklahoma/",
+      "destination": "/blog/car-insurance-in-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/is-online-car-insurance-safe-what-you-should-know-before-buying-in-tulsa-oklahoma",
+      "destination": "/blog/is-online-car-insurance-safe-what-you-should-know-before-buying-in-tulsa-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/is-online-car-insurance-safe-what-you-should-know-before-buying-in-tulsa-oklahoma/",
+      "destination": "/blog/is-online-car-insurance-safe-what-you-should-know-before-buying-in-tulsa-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-on-car-insurance",
+      "destination": "/blog/save-money-on-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-on-car-insurance/",
+      "destination": "/blog/save-money-on-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/cheapest-renters-insurance",
+      "destination": "/blog/cheapest-renters-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/cheapest-renters-insurance/",
+      "destination": "/blog/cheapest-renters-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/affordable-car-insurance-oklahoma",
+      "destination": "/blog/affordable-car-insurance-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/affordable-car-insurance-oklahoma/",
+      "destination": "/blog/affordable-car-insurance-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/oklahoma-auto-insurance-guide",
+      "destination": "/oklahoma-car-insurance-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/oklahoma-auto-insurance-guide/",
+      "destination": "/oklahoma-car-insurance-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/why-oklahoma-city-drivers-need-comprehensive-car-insurance-coverage",
+      "destination": "/blog/why-oklahoma-city-drivers-need-comprehensive-car-insurance-coverage",
+      "statusCode": 301
+    },
+    {
+      "source": "/why-oklahoma-city-drivers-need-comprehensive-car-insurance-coverage/",
+      "destination": "/blog/why-oklahoma-city-drivers-need-comprehensive-car-insurance-coverage",
+      "statusCode": 301
+    },
+    {
+      "source": "/https-cheapestcarinsurancetulsa-com-top-10-reliable-cars-for-every-budget-in-tulsa",
+      "destination": "/blog/https-cheapestcarinsurancetulsa-com-top-10-reliable-cars-for-every-budget-in-tulsa",
+      "statusCode": 301
+    },
+    {
+      "source": "/https-cheapestcarinsurancetulsa-com-top-10-reliable-cars-for-every-budget-in-tulsa/",
+      "destination": "/blog/https-cheapestcarinsurancetulsa-com-top-10-reliable-cars-for-every-budget-in-tulsa",
+      "statusCode": 301
+    },
+    {
+      "source": "/understanding-car-insurance-a-guide-to-safe-auto-coverage-options",
+      "destination": "/blog/understanding-car-insurance-a-guide-to-safe-auto-coverage-options",
+      "statusCode": 301
+    },
+    {
+      "source": "/understanding-car-insurance-a-guide-to-safe-auto-coverage-options/",
+      "destination": "/blog/understanding-car-insurance-a-guide-to-safe-auto-coverage-options",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-to-drive-down-car-insurance-premiums-in-oklahoma-affordable-car-insurance-tips-this-2024",
+      "destination": "/blog/how-to-drive-down-car-insurance-premiums-in-oklahoma-affordable-car-insurance-tips-this-2024",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-to-drive-down-car-insurance-premiums-in-oklahoma-affordable-car-insurance-tips-this-2024/",
+      "destination": "/blog/how-to-drive-down-car-insurance-premiums-in-oklahoma-affordable-car-insurance-tips-this-2024",
+      "statusCode": 301
+    },
+    {
+      "source": "/finding-the-ideal-age-for-maximum-car-insurance-savings-in-oklahoma-city",
+      "destination": "/blog/finding-the-ideal-age-for-maximum-car-insurance-savings-in-oklahoma-city",
+      "statusCode": 301
+    },
+    {
+      "source": "/finding-the-ideal-age-for-maximum-car-insurance-savings-in-oklahoma-city/",
+      "destination": "/blog/finding-the-ideal-age-for-maximum-car-insurance-savings-in-oklahoma-city",
+      "statusCode": 301
+    },
+    {
+      "source": "/understanding-premium-vs-standard-car-insurance-in-oklahoma",
+      "destination": "/blog/understanding-premium-vs-standard-car-insurance-in-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/understanding-premium-vs-standard-car-insurance-in-oklahoma/",
+      "destination": "/blog/understanding-premium-vs-standard-car-insurance-in-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/teen-insure-tips",
+      "destination": "/blog/teen-insure-tips",
+      "statusCode": 301
+    },
+    {
+      "source": "/teen-insure-tips/",
+      "destination": "/blog/teen-insure-tips",
+      "statusCode": 301
+    },
+    {
+      "source": "/navigating-oklahoma-roads-a-comprehensive-guide-to-driving-and-car-insurance-in-ok",
+      "destination": "/blog/navigating-oklahoma-roads-a-comprehensive-guide-to-driving-and-car-insurance-in-ok",
+      "statusCode": 301
+    },
+    {
+      "source": "/navigating-oklahoma-roads-a-comprehensive-guide-to-driving-and-car-insurance-in-ok/",
+      "destination": "/blog/navigating-oklahoma-roads-a-comprehensive-guide-to-driving-and-car-insurance-in-ok",
+      "statusCode": 301
+    },
+    {
+      "source": "/ok",
+      "destination": "/blog/ok",
+      "statusCode": 301
+    },
+    {
+      "source": "/ok/",
+      "destination": "/blog/ok",
+      "statusCode": 301
+    },
+    {
+      "source": "/affordable-auto-insurance-secure-low-rates-in-tulsa-oklahoma",
+      "destination": "/blog/affordable-auto-insurance-secure-low-rates-in-tulsa-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/affordable-auto-insurance-secure-low-rates-in-tulsa-oklahoma/",
+      "destination": "/blog/affordable-auto-insurance-secure-low-rates-in-tulsa-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/find-the-best-car-insurance-in-tulsa-oklahoma-a-comprehensive-guide",
+      "destination": "/blog/find-the-best-car-insurance-in-tulsa-oklahoma-a-comprehensive-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/find-the-best-car-insurance-in-tulsa-oklahoma-a-comprehensive-guide/",
+      "destination": "/blog/find-the-best-car-insurance-in-tulsa-oklahoma-a-comprehensive-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-to-calculate-your-car-insurance-premiums-a-comprehensive-guide",
+      "destination": "/blog/how-to-calculate-your-car-insurance-premiums-a-comprehensive-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-to-calculate-your-car-insurance-premiums-a-comprehensive-guide/",
+      "destination": "/blog/how-to-calculate-your-car-insurance-premiums-a-comprehensive-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/tulsa-best-car-insurance",
+      "destination": "/blog/tulsa-best-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/tulsa-best-car-insurance/",
+      "destination": "/blog/tulsa-best-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/comprehensive-guide-to-car-insurance-in-tulsa-oklahoma",
+      "destination": "/blog/comprehensive-guide-to-car-insurance-in-tulsa-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/comprehensive-guide-to-car-insurance-in-tulsa-oklahoma/",
+      "destination": "/blog/comprehensive-guide-to-car-insurance-in-tulsa-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/evaluating-full-coverage-car-insurance-benefits-and-considerations",
+      "destination": "/blog/evaluating-full-coverage-car-insurance-benefits-and-considerations",
+      "statusCode": 301
+    },
+    {
+      "source": "/evaluating-full-coverage-car-insurance-benefits-and-considerations/",
+      "destination": "/blog/evaluating-full-coverage-car-insurance-benefits-and-considerations",
+      "statusCode": 301
+    },
+    {
+      "source": "/is-your-car-properly-insured",
+      "destination": "/blog/is-your-car-properly-insured",
+      "statusCode": 301
+    },
+    {
+      "source": "/is-your-car-properly-insured/",
+      "destination": "/blog/is-your-car-properly-insured",
+      "statusCode": 301
+    },
+    {
+      "source": "/updating-your-car-insurance-policy-following-significant-life-events",
+      "destination": "/blog/updating-your-car-insurance-policy-following-significant-life-events",
+      "statusCode": 301
+    },
+    {
+      "source": "/updating-your-car-insurance-policy-following-significant-life-events/",
+      "destination": "/blog/updating-your-car-insurance-policy-following-significant-life-events",
+      "statusCode": 301
+    },
+    {
+      "source": "/navigating-car-accidents-insured-vs-uninsured-car-owners-in-the-us",
+      "destination": "/blog/navigating-car-accidents-insured-vs-uninsured-car-owners-in-the-us",
+      "statusCode": 301
+    },
+    {
+      "source": "/navigating-car-accidents-insured-vs-uninsured-car-owners-in-the-us/",
+      "destination": "/blog/navigating-car-accidents-insured-vs-uninsured-car-owners-in-the-us",
+      "statusCode": 301
+    },
+    {
+      "source": "/the-impact-of-credit-scores-on-auto-insurance-premiums",
+      "destination": "/blog/the-impact-of-credit-scores-on-auto-insurance-premiums",
+      "statusCode": 301
+    },
+    {
+      "source": "/the-impact-of-credit-scores-on-auto-insurance-premiums/",
+      "destination": "/blog/the-impact-of-credit-scores-on-auto-insurance-premiums",
+      "statusCode": 301
+    },
+    {
+      "source": "/full-coverage-car-insurance-2024",
+      "destination": "/blog/full-coverage-car-insurance-2024",
+      "statusCode": 301
+    },
+    {
+      "source": "/full-coverage-car-insurance-2024/",
+      "destination": "/blog/full-coverage-car-insurance-2024",
+      "statusCode": 301
+    },
+    {
+      "source": "/navigating-the-claims-process-for-totaled-vehicles",
+      "destination": "/blog/navigating-the-claims-process-for-totaled-vehicles",
+      "statusCode": 301
+    },
+    {
+      "source": "/navigating-the-claims-process-for-totaled-vehicles/",
+      "destination": "/blog/navigating-the-claims-process-for-totaled-vehicles",
+      "statusCode": 301
+    },
+    {
+      "source": "/why-every-oklahoman-needs-quality-car-insurance",
+      "destination": "/blog/why-every-oklahoman-needs-quality-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/why-every-oklahoman-needs-quality-car-insurance/",
+      "destination": "/blog/why-every-oklahoman-needs-quality-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/new-driver-essential-car-insurance-tips-for-2024",
+      "destination": "/blog/new-driver-essential-car-insurance-tips-for-2024",
+      "statusCode": 301
+    },
+    {
+      "source": "/new-driver-essential-car-insurance-tips-for-2024/",
+      "destination": "/blog/new-driver-essential-car-insurance-tips-for-2024",
+      "statusCode": 301
+    },
+    {
+      "source": "/cheaper-auto-insurance-oklahoma",
+      "destination": "/blog/cheaper-auto-insurance-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/cheaper-auto-insurance-oklahoma/",
+      "destination": "/blog/cheaper-auto-insurance-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/comparing-auto-insurance-costs-tulsa-vs-major-cities",
+      "destination": "/blog/comparing-auto-insurance-costs-tulsa-vs-major-cities",
+      "statusCode": 301
+    },
+    {
+      "source": "/comparing-auto-insurance-costs-tulsa-vs-major-cities/",
+      "destination": "/blog/comparing-auto-insurance-costs-tulsa-vs-major-cities",
+      "statusCode": 301
+    },
+    {
+      "source": "/cdn-cgi/l/email-protection",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/cdn-cgi/l/email-protection/",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/cdn-cgi/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guide-to-auto-insurance-in-oklahoma",
+      "destination": "/blog/guide-to-auto-insurance-in-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/guide-to-auto-insurance-in-oklahoma/",
+      "destination": "/blog/guide-to-auto-insurance-in-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/discounts",
+      "destination": "/cheap-car-insurance-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/discounts/",
+      "destination": "/cheap-car-insurance-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/sr22-insurance",
+      "destination": "/coverage/sr22",
+      "statusCode": 301
+    },
+    {
+      "source": "/sr22-insurance/",
+      "destination": "/coverage/sr22",
+      "statusCode": 301
+    },
+    {
+      "source": "/multi-car-discount",
+      "destination": "/cheap-car-insurance-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/multi-car-discount/",
+      "destination": "/cheap-car-insurance-oklahoma",
+      "statusCode": 301
     },
     {
       "source": "/2025/:path*",
       "destination": "/blog",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/2024/:path*",
       "destination": "/blog",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/2023/:path*",
       "destination": "/blog",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/https\\:/:path*",
       "destination": "/:path*",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/https\\:/cheapestcarinsurancetulsa.com/:path*",
       "destination": "/:path*",
-      "permanent": true
-    }
-  ],
-  "rewrites": [
+      "statusCode": 301
+    },
     {
-      "source": "/sitemap.xml",
-      "destination": "/api/sitemap"
+      "source": "/save-money-insurance/cheapest-auto-insurance-tulsa",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-insurance/cheapest-auto-insurance-tulsa/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ok-uninsured-vehicle-program/cheapest-auto-insurance-tulsa",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ok-uninsured-vehicle-program/cheapest-auto-insurance-tulsa/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-on-insurance-expert-advice-affordable-coverage",
+      "destination": "/blog/save-money-on-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-on-insurance-expert-advice-affordable-coverage/",
+      "destination": "/blog/save-money-on-car-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-on-insurance-expert-advice-affordable-coverage/cheapest-auto-insurance-tulsa",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-on-insurance-expert-advice-affordable-coverage/cheapest-auto-insurance-tulsa/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/what-to-do-after-a-car-accident-a-step-by-step-insurance-guide",
+      "destination": "/blog/what-to-do-after-a-car-accident-a-step-by-step-insurance-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/what-to-do-after-a-car-accident-a-step-by-step-insurance-guide/",
+      "destination": "/blog/what-to-do-after-a-car-accident-a-step-by-step-insurance-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/is-your-car-properly-insured-a-quick-checklist-for-peace-of-mind",
+      "destination": "/blog/is-your-car-properly-insured",
+      "statusCode": 301
+    },
+    {
+      "source": "/is-your-car-properly-insured-a-quick-checklist-for-peace-of-mind/",
+      "destination": "/blog/is-your-car-properly-insured",
+      "statusCode": 301
+    },
+    {
+      "source": "/drive-smart-in-oklahoma-with-budget-friendly-car-insurance-solutions",
+      "destination": "/blog/affordable-car-insurance-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/drive-smart-in-oklahoma-with-budget-friendly-car-insurance-solutions/",
+      "destination": "/blog/affordable-car-insurance-oklahoma",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-on-car-insurance-2025",
+      "destination": "/blog/tips-on-how-to-save-on-car-insurance-in-tulsa-easily",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-on-car-insurance-2025/",
+      "destination": "/blog/tips-on-how-to-save-on-car-insurance-in-tulsa-easily",
+      "statusCode": 301
+    },
+    {
+      "source": "/cuic-auto-insurance-in-tusla",
+      "destination": "/casualty-underwriters-insurance-company",
+      "statusCode": 301
+    },
+    {
+      "source": "/cuic-auto-insurance-in-tusla/",
+      "destination": "/casualty-underwriters-insurance-company",
+      "statusCode": 301
+    },
+    {
+      "source": "/car-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/car-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/uninsured-motorist",
+      "destination": "/coverage/uninsured-motorist",
+      "statusCode": 301
+    },
+    {
+      "source": "/uninsured-motorist/",
+      "destination": "/coverage/uninsured-motorist",
+      "statusCode": 301
+    },
+    {
+      "source": "/uninsured-motorist-coverage",
+      "destination": "/coverage/uninsured-motorist",
+      "statusCode": 301
+    },
+    {
+      "source": "/uninsured-motorist-coverage/",
+      "destination": "/coverage/uninsured-motorist",
+      "statusCode": 301
+    },
+    {
+      "source": "/non-owner-car-insurance",
+      "destination": "/coverage/non-owner",
+      "statusCode": 301
+    },
+    {
+      "source": "/non-owner-car-insurance/",
+      "destination": "/coverage/non-owner",
+      "statusCode": 301
+    },
+    {
+      "source": "/non-owner-insurance",
+      "destination": "/coverage/non-owner",
+      "statusCode": 301
+    },
+    {
+      "source": "/non-owner-insurance/",
+      "destination": "/coverage/non-owner",
+      "statusCode": 301
+    },
+    {
+      "source": "/full-coverage",
+      "destination": "/coverage/full-coverage",
+      "statusCode": 301
+    },
+    {
+      "source": "/full-coverage/",
+      "destination": "/coverage/full-coverage",
+      "statusCode": 301
+    },
+    {
+      "source": "/full-coverage-insurance",
+      "destination": "/coverage/full-coverage",
+      "statusCode": 301
+    },
+    {
+      "source": "/full-coverage-insurance/",
+      "destination": "/coverage/full-coverage",
+      "statusCode": 301
+    },
+    {
+      "source": "/liability-insurance",
+      "destination": "/coverage/liability",
+      "statusCode": 301
+    },
+    {
+      "source": "/liability-insurance/",
+      "destination": "/coverage/liability",
+      "statusCode": 301
+    },
+    {
+      "source": "/liability-car-insurance",
+      "destination": "/coverage/liability",
+      "statusCode": 301
+    },
+    {
+      "source": "/liability-car-insurance/",
+      "destination": "/coverage/liability",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap.rss",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/page/:page*",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/save-money-insurance/page/:page*",
+      "destination": "/blog",
+      "statusCode": 301
     }
   ]
 }

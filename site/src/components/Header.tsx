@@ -2,27 +2,51 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
+
+const coverageNavLinks = [
+  { href: '/coverage', label: 'All Coverage Options' },
+  { href: '/coverage/liability', label: '25/50/25 Liability' },
+  { href: '/coverage/full-coverage', label: 'Full Coverage' },
+  { href: '/coverage/sr22', label: 'SR-22 Insurance' },
+  { href: '/coverage/uninsured-motorist', label: 'Uninsured Motorist' },
+  { href: '/coverage/non-owner', label: 'Non-Owner Insurance' },
+  { href: '/coverage/high-risk-dui', label: 'High-Risk & DUI' },
+  { href: '/coverage/young-drivers', label: 'Teen & Young Drivers' },
+  { href: '/carriers', label: 'Compare 10 Carriers' },
+  { href: '/progressive-car-insurance', label: 'Progressive Quotes' },
+  { href: '/home-insurance', label: 'Home & Auto Bundle' },
+];
+
+const toolsNavLinks = [
+  { href: '/tools', label: 'All Insurance Tools' },
+  { href: '/tools/oklahoma-coverage-calculator', label: 'OK Coverage Calculator' },
+  { href: '/tools/sr22-timeline-calculator', label: 'SR-22 Timeline Calculator' },
+  { href: '/estimate', label: '4-Step Rate Estimator' },
+  { href: '/tulsa-car-insurance-data', label: '2026 Tulsa Insurance Data' },
+  { href: '/oklahoma-car-insurance-guide', label: 'Oklahoma Insurance Guide' },
+];
+
+const locationNavLinks = [
+  { href: '/cheap-car-insurance-oklahoma', label: 'Statewide Oklahoma' },
+  { href: '/cheap-car-insurance-near-me', label: 'Cheap Insurance Near Me' },
+  { href: '/car-insurance-broken-arrow', label: 'Broken Arrow' },
+  { href: '/car-insurance-owasso', label: 'Owasso' },
+  { href: '/car-insurance-bixby', label: 'Bixby' },
+  { href: '/car-insurance-jenks', label: 'Jenks' },
+  { href: '/car-insurance-sand-springs', label: 'Sand Springs' },
+  { href: '/car-insurance-sapulpa', label: 'Sapulpa' },
+  { href: '/car-insurance-glenpool', label: 'Glenpool' },
+  { href: '/car-insurance-collinsville', label: 'Collinsville' },
+  { href: '/car-insurance-oklahoma-city', label: 'Oklahoma City' },
+];
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [quoteDropdownOpen, setQuoteDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  // Close dropdown when clicking outside
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setQuoteDropdownOpen(false);
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
 
   return (
-    <header className="bg-white shadow-sm border-b border-gray-100">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-40">
+      <nav aria-label="Primary Navigation" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-20 items-center">
           <div className="flex-shrink-0">
             <Link href="/" className="flex items-center">
@@ -40,81 +64,160 @@ export default function Header() {
             </Link>
           </div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex md:items-center md:space-x-8">
-            <Link href="/industry-news" className="text-gray-700 hover:text-blue-600 transition-colors">
-              News
-            </Link>
-            <Link href="/blog" className="text-gray-700 hover:text-blue-600 transition-colors">
-              Blog
-            </Link>
-            <Link href="/about" className="text-gray-700 hover:text-blue-600 transition-colors">
-              About
-            </Link>
-
-            {/* Quote Dropdown */}
-            <div className="relative" ref={dropdownRef}>
-              <button
-                onClick={() => setQuoteDropdownOpen(!quoteDropdownOpen)}
-                className="flex items-center gap-1 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+          {/* Desktop Navigation — 100% SSR-present links (dropdowns use CSS visibility, never conditional unmounting) */}
+          <div className="hidden lg:flex lg:items-center lg:space-x-6">
+            {/* Coverage Dropdown */}
+            <div className="relative group">
+              <Link
+                href="/coverage"
+                className="inline-flex items-center gap-1 text-gray-700 hover:text-blue-600 font-medium py-2 transition-colors"
               >
-                Get a Quote
-                <svg
-                  className={`w-4 h-4 transition-transform ${quoteDropdownOpen ? 'rotate-180' : ''}`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
+                Coverage
+                <svg className="w-4 h-4 text-gray-400 group-hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
-              </button>
+              </Link>
+              <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-150 absolute left-0 top-full pt-1 w-60 z-50">
+                <ul className="bg-white rounded-xl shadow-lg border border-gray-100 py-2">
+                  {coverageNavLinks.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
 
-              {quoteDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-100 py-2 z-50">
-                  <Link
-                    href="/quote"
-                    className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
-                    onClick={() => setQuoteDropdownOpen(false)}
-                  >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
-                    </svg>
-                    Auto Insurance
-                  </Link>
-                  <Link
-                    href="/home-insurance"
-                    className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
-                    onClick={() => setQuoteDropdownOpen(false)}
-                  >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                    </svg>
-                    Home Insurance
-                  </Link>
-                  <Link
-                    href="/quote?type=renters"
-                    className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
-                    onClick={() => setQuoteDropdownOpen(false)}
-                  >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                    </svg>
-                    Renters Insurance
-                  </Link>
-                </div>
-              )}
+            {/* Oklahoma Locations Dropdown */}
+            <div className="relative group">
+              <Link
+                href="/cheap-car-insurance-oklahoma"
+                className="inline-flex items-center gap-1 text-gray-700 hover:text-blue-600 font-medium py-2 transition-colors"
+              >
+                Areas Served
+                <svg className="w-4 h-4 text-gray-400 group-hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </Link>
+              <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-150 absolute left-0 top-full pt-1 w-60 z-50">
+                <ul className="bg-white rounded-xl shadow-lg border border-gray-100 py-2">
+                  {locationNavLinks.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Tools & Data Dropdown */}
+            <div className="relative group">
+              <Link
+                href="/tools"
+                className="inline-flex items-center gap-1 text-gray-700 hover:text-blue-600 font-medium py-2 transition-colors"
+              >
+                Tools
+                <svg className="w-4 h-4 text-gray-400 group-hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </Link>
+              <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-150 absolute left-0 top-full pt-1 w-64 z-50">
+                <ul className="bg-white rounded-xl shadow-lg border border-gray-100 py-2">
+                  {toolsNavLinks.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <Link href="/carriers" className="text-gray-700 hover:text-blue-600 font-medium transition-colors">
+              Carriers
+            </Link>
+            <Link href="/faq" className="text-gray-700 hover:text-blue-600 font-medium transition-colors">
+              FAQ
+            </Link>
+            <Link href="/blog" className="text-gray-700 hover:text-blue-600 font-medium transition-colors">
+              Blog
+            </Link>
+            <Link href="/contact" className="text-gray-700 hover:text-blue-600 font-medium transition-colors">
+              Contact
+            </Link>
+
+            {/* Primary Quote CTA — Direct SSR <Link> with CSS dropdown for Home/Renters */}
+            <div className="relative group">
+              <Link
+                href="/quote"
+                className="inline-flex items-center gap-1.5 bg-blue-600 text-white px-4 py-2.5 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+              >
+                Get a Quote
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </Link>
+              <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-150 absolute right-0 top-full pt-1 w-52 z-50">
+                <ul className="bg-white rounded-xl shadow-lg border border-gray-100 py-2">
+                  <li>
+                    <Link
+                      href="/quote"
+                      className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 font-medium transition-colors"
+                    >
+                      Auto Insurance Quote
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/home-insurance"
+                      className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 font-medium transition-colors"
+                    >
+                      Home Insurance
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/estimate"
+                      className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 font-medium transition-colors"
+                    >
+                      Instant Rate Estimator
+                    </Link>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden">
+          {/* Mobile actions */}
+          <div className="flex items-center gap-3 lg:hidden">
+            <Link
+              href="/quote"
+              className="bg-blue-600 text-white text-sm font-semibold px-3.5 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              Get Quote
+            </Link>
             <button
               type="button"
-              className="text-gray-700 hover:text-blue-600"
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+              className="text-gray-700 hover:text-blue-600 p-1"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 {mobileMenuOpen ? (
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 ) : (
@@ -127,64 +230,73 @@ export default function Header() {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-gray-100">
-            <div className="flex flex-col space-y-2">
-              <Link
-                href="/industry-news"
-                className="text-gray-700 hover:text-blue-600 transition-colors py-2"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Industry News
+          <div className="lg:hidden py-4 border-t border-gray-100 space-y-4">
+            <div className="grid grid-cols-2 gap-2">
+              <Link href="/oklahoma-car-insurance-guide" className="text-gray-700 hover:text-blue-600 py-1.5 font-medium" onClick={() => setMobileMenuOpen(false)}>
+                OK Insurance Guide
               </Link>
-              <Link
-                href="/blog"
-                className="text-gray-700 hover:text-blue-600 transition-colors py-2"
-                onClick={() => setMobileMenuOpen(false)}
-              >
+              <Link href="/estimate" className="text-gray-700 hover:text-blue-600 py-1.5 font-medium" onClick={() => setMobileMenuOpen(false)}>
+                Rate Estimator
+              </Link>
+              <Link href="/faq" className="text-gray-700 hover:text-blue-600 py-1.5 font-medium" onClick={() => setMobileMenuOpen(false)}>
+                FAQ
+              </Link>
+              <Link href="/blog" className="text-gray-700 hover:text-blue-600 py-1.5 font-medium" onClick={() => setMobileMenuOpen(false)}>
                 Blog
               </Link>
-              <Link
-                href="/about"
-                className="text-gray-700 hover:text-blue-600 transition-colors py-2"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                About
+              <Link href="/contact" className="text-gray-700 hover:text-blue-600 py-1.5 font-medium" onClick={() => setMobileMenuOpen(false)}>
+                Contact &amp; Carriers
               </Link>
+              <Link href="/about" className="text-gray-700 hover:text-blue-600 py-1.5 font-medium" onClick={() => setMobileMenuOpen(false)}>
+                About Us
+              </Link>
+            </div>
 
-              {/* Mobile Quote Options */}
-              <div className="pt-2 border-t border-gray-100">
-                <p className="text-sm font-semibold text-gray-500 mb-2">Get a Quote</p>
-                <Link
-                  href="/quote"
-                  className="flex items-center gap-3 text-gray-700 hover:text-blue-600 transition-colors py-2 pl-2"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
-                  </svg>
-                  Auto Insurance
-                </Link>
-                <Link
-                  href="/home-insurance"
-                  className="flex items-center gap-3 text-gray-700 hover:text-blue-600 transition-colors py-2 pl-2"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                  </svg>
-                  Home Insurance
-                </Link>
-                <Link
-                  href="/quote?type=renters"
-                  className="flex items-center gap-3 text-gray-700 hover:text-blue-600 transition-colors py-2 pl-2"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                  </svg>
-                  Renters Insurance
-                </Link>
+            <div className="pt-3 border-t border-gray-100">
+              <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">Coverage Guides</p>
+              <div className="grid grid-cols-2 gap-1.5 text-sm">
+                {coverageNavLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="text-gray-700 hover:text-blue-600 py-1"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-gray-100">
+              <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">Tools &amp; Data</p>
+              <div className="grid grid-cols-2 gap-1.5 text-sm">
+                {toolsNavLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="text-gray-700 hover:text-blue-600 py-1"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-gray-100">
+              <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">Oklahoma Areas</p>
+              <div className="grid grid-cols-2 gap-1.5 text-sm">
+                {locationNavLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="text-gray-700 hover:text-blue-600 py-1"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
               </div>
             </div>
           </div>

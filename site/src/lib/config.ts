@@ -1,5 +1,6 @@
 // AGENCY CONFIGURATION
-// All values here must be real, documented, and verifiable
+// All values here are reconciled with live Google Business Profile (CID 7457267276198707436),
+// SearchAtlas Knowledge Graph #5330, and Oklahoma Insurance Department License #3003308992.
 
 // Founder/Author information for E-E-A-T
 export const founderConfig = {
@@ -32,6 +33,7 @@ export const agencyConfig = {
   // Business Information
   name: 'Cheapest Car Insurance Tulsa',
   legalName: 'Cheapest Car Insurance LLC',
+  alternateName: ['Cheapest Car Insurance', 'Cheapest Car Insurance LLC'],
   address: {
     street: '6010 S 66th E Ave Suite C',
     city: 'Tulsa',
@@ -39,12 +41,14 @@ export const agencyConfig = {
     zip: '74145',
   },
   phone: '(918) 794-6993',
+  telephoneE164: '+1-918-794-6993',
   email: 'staff@cheapestcarinsurancetulsa.com',
 
-  // Geo coordinates for local SEO
+  // Rooftop geo coordinates for 6010 S 66th E Ave Suite C, Tulsa, OK 74145
+  // Reconciled with Google Business Profile CID 7457267276198707436 & SearchAtlas KG #5330
   geo: {
-    latitude: 36.0984,
-    longitude: -95.8563,
+    latitude: 36.0764582,
+    longitude: -95.9031266,
   },
 
   // Business hours
@@ -65,7 +69,7 @@ export const agencyConfig = {
   // License Information - REQUIRED FOR OKLAHOMA
   oklahomaLicenseNumber: '3003308992',
 
-  // Real Carrier Partnerships - These are the actual carriers you have contracts with
+  // Real Carrier Partnerships - These are the actual carriers contracted with the agency
   carriers: [
     { name: 'GEICO', id: 'geico' },
     { name: 'Progressive', id: 'progressive' },
@@ -79,35 +83,47 @@ export const agencyConfig = {
     { name: 'Assurance America', id: 'assurance-america' },
   ],
 
-  // Statistics - ONLY USE REAL DATA FROM YOUR RECORDS
-  // Set to null if you don't have verified data
+  // Statistics - ONLY USE REAL DATA FROM RECORDS
+  // Set to null if verified data is unavailable
   stats: {
-    // Average savings - must be calculated from actual customer data
-    averageSavings: null as number | null, // e.g., 847 if you have real data showing $847 avg savings
-
-    // Customer count - must be real
-    customerCount: null as number | null, // e.g., 500 if you have 500 documented customers
-
-    // Years in business - must be accurate
+    averageSavings: null as number | null,
+    customerCount: null as number | null,
     yearsInBusiness: null as number | null,
-
-    // Only set these if you have documented proof
     savingsDisclaimer: 'Savings vary by individual. Not all applicants will qualify for savings.',
   },
 
-  // Google Business - 6010 S 66th E Ave Suite C location
+  // Google Business Profile - 6010 S 66th E Ave Suite C, Tulsa, OK 74145
   google: {
+    cid: '7457267276198707436',
     placeId: 'ChIJNb1kv4CStocR7AD40BOJfWc',
-    businessUrl: 'https://maps.google.com/?cid=7456621553477419244',
-    rating: 4.4,
-    reviewCount: 18,
+    businessUrl: 'https://www.google.com/maps?cid=7457267276198707436',
+    hasMap: 'https://www.google.com/maps?cid=7457267276198707436',
+    rating: 5.0,
+    reviewCount: 14,
   },
 
-  // Social profiles for schema markup
+  // Verified social & authoritative directory citations (SearchAtlas OTTO KG #5330)
   social: {
-    facebook: 'https://www.facebook.com/cheapestcarinsurancetulsa',
-    // Add more as they are created
+    facebook: 'https://www.facebook.com/CheapestCarInsurance',
+    twitter: 'https://x.com/CheapCarInsLLC',
+    youtube: 'https://www.youtube.com/@CheapestCarInsurance',
+    tiktok: 'https://www.tiktok.com/@cheapestcar',
+    yelp: 'https://www.yelp.com/biz/cheapest-auto-insurance-tulsa-2',
+    bbb: 'https://www.bbb.org/us/ok/tulsa/profile/auto-insurance/cheapest-auto-insurance-1025-38025201',
+    dnb: 'https://www.dnb.com/business-directory/company-profiles.cheapest_car_insurance_llc.94b909c99a50e6e6c178c5b3786b0e71.html',
   },
+
+  // All 8 verified entity sameAs URLs (GBP CID + 7 Knowledge Graph citations)
+  sameAs: [
+    'https://www.google.com/maps?cid=7457267276198707436',
+    'https://www.facebook.com/CheapestCarInsurance',
+    'https://x.com/CheapCarInsLLC',
+    'https://www.youtube.com/@CheapestCarInsurance',
+    'https://www.tiktok.com/@cheapestcar',
+    'https://www.yelp.com/biz/cheapest-auto-insurance-tulsa-2',
+    'https://www.bbb.org/us/ok/tulsa/profile/auto-insurance/cheapest-auto-insurance-1025-38025201',
+    'https://www.dnb.com/business-directory/company-profiles.cheapest_car_insurance_llc.94b909c99a50e6e6c178c5b3786b0e71.html',
+  ],
 };
 
 // Service Areas for Local SEO
@@ -137,7 +153,6 @@ export const carrierCount = agencyConfig.carriers.length; // Returns 10 (real nu
 
 // Authoritative Sources for E-E-A-T
 export const authoritativeSources = {
-  // Oklahoma Insurance Department - Primary regulatory authority
   oid: {
     name: 'Oklahoma Insurance Department',
     url: 'https://www.oid.ok.gov/',
@@ -148,7 +163,6 @@ export const authoritativeSources = {
       fileComplaint: 'https://www.oid.ok.gov/consumers/consumer-assistance/',
     },
   },
-  // National Association of Insurance Commissioners
   naic: {
     name: 'National Association of Insurance Commissioners',
     url: 'https://content.naic.org/',
@@ -160,7 +174,6 @@ export const authoritativeSources = {
       policyLocator: 'https://eapps.naic.org/life-policy-locator/',
     },
   },
-  // Oklahoma Uninsured Vehicle Enforcement Diversion
   uvedok: {
     name: 'Oklahoma Uninsured Vehicle Enforcement Diversion Program',
     url: 'https://www.uvedok.org/',
@@ -168,7 +181,6 @@ export const authoritativeSources = {
     resolveNotice: 'https://resolve.autonotice.com/',
     phone: '(405) 806-8833',
   },
-  // Service Oklahoma - Vehicle Services
   serviceOklahoma: {
     name: 'Service Oklahoma',
     vehicles: {
@@ -184,11 +196,9 @@ export const authoritativeSources = {
 
 // Oklahoma Insurance Compliance
 export const oklahomaCompliance = {
-  // Oklahoma Insurance Department
   regulatoryBody: 'Oklahoma Insurance Department',
   regulatoryUrl: 'https://www.oid.ok.gov/',
 
-  // Minimum coverage requirements (Oklahoma state law)
   minimumCoverage: {
     bodilyInjuryPerPerson: 25000,
     bodilyInjuryPerAccident: 50000,
@@ -196,7 +206,6 @@ export const oklahomaCompliance = {
     description: '25/50/25 minimum liability coverage required by Oklahoma law',
   },
 
-  // Required disclosures
   disclosures: {
     notAllCarriers: 'Not all insurance carriers are represented. Coverage options and pricing vary by carrier and individual circumstances.',
     individualResults: 'Individual results may vary. Savings claims are based on customers who switched and saved; not all customers will experience the same savings.',
@@ -206,27 +215,23 @@ export const oklahomaCompliance = {
 
 // Editorial Standards - E-E-A-T Trust Signals
 export const editorialStandards = {
-  // Content creation process
   process: {
     research: 'All content is researched using official sources including the Oklahoma Insurance Department, NAIC, and state government resources.',
     authorship: 'Content is written by licensed insurance professionals with direct experience in the Oklahoma insurance market.',
     review: 'All content is reviewed for accuracy by our licensed agents before publication.',
     updates: 'Content is reviewed and updated regularly to reflect current Oklahoma insurance laws and market conditions.',
   },
-  // Fact-checking sources
   primarySources: [
     'Oklahoma Insurance Department (oid.ok.gov)',
     'National Association of Insurance Commissioners (naic.org)',
     'Oklahoma State Government (oklahoma.gov)',
     'Insurance carrier official documentation',
   ],
-  // Transparency commitments
   transparency: {
     compensation: 'We receive commissions from insurance carriers when policies are purchased through our agency. This does not affect our recommendations or the rates you receive.',
     editorial: 'Our editorial content is independent from our business relationships. We provide honest information to help you make informed decisions.',
     accuracy: 'If you find any inaccurate information on our site, please contact us so we can correct it promptly.',
   },
-  // Review process
   reviewProcess: {
     factCheck: true,
     licensedReview: true,
@@ -237,25 +242,18 @@ export const editorialStandards = {
 
 // Federal Compliance
 export const federalCompliance = {
-  // FTC - Endorsements and Testimonials
   ftc: {
     testimonialDisclaimer: 'Testimonials reflect individual experiences and may not be typical. Results vary.',
     materialConnection: 'We may receive compensation from insurance carriers for policies sold.',
   },
-
-  // ADA - Accessibility
   ada: {
     statement: 'We are committed to ensuring digital accessibility for people with disabilities.',
     contactForAssistance: 'If you need assistance, please call us at (918) 794-6993.',
   },
-
-  // TCPA - Communications
   tcpa: {
     consent: 'By submitting your information, you consent to receive calls, texts, and emails regarding insurance quotes. Message and data rates may apply.',
     optOut: 'You may opt out at any time by replying STOP to text messages or clicking unsubscribe in emails.',
   },
-
-  // Privacy
   privacy: {
     dataCollection: 'We collect personal information to provide insurance quotes. See our Privacy Policy for details.',
     dataSecurity: 'Your information is protected using industry-standard encryption.',

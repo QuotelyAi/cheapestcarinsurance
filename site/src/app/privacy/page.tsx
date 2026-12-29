@@ -96,7 +96,7 @@ export default function PrivacyPolicy() {
             <li><strong>Carriers:</strong> Carriers are not liable for delayed or undelivered messages.</li>
           </ul>
           <p>
-            For complete SMS terms, please see our <a href="/sms-terms" className="text-blue-600 hover:text-blue-700 underline">SMS Terms &amp; Conditions</a>.
+            For complete SMS terms, please see our <Link href="/sms-terms" className="text-blue-600 hover:text-blue-700 underline">SMS Terms &amp; Conditions</Link>.
           </p>
 
           <h2>TCPA Consent</h2>

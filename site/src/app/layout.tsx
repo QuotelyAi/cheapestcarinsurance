@@ -1,61 +1,71 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { agencyConfig, carrierCount, serviceAreas, founderConfig } from "@/lib/config";
+import StickyMobileCta from "@/components/StickyMobileCta";
+import JsonLd from "@/components/JsonLd";
+import { agencyConfig, carrierCount } from "@/lib/config";
+import { buildGlobalGraph, VERIFIED_ENTITY } from "@/lib/schema";
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
-  // Base URL for resolving relative URLs
-  metadataBase: new URL('https://cheapestcarinsurancetulsa.com'),
+  metadataBase: new URL("https://cheapestcarinsurancetulsa.com"),
 
   title: {
     default: `Cheapest Car Insurance Tulsa, OK | Compare & Save`,
     template: "%s | Cheapest Car Insurance Tulsa",
   },
-  description: `Compare car insurance rates from 10+ carriers in Tulsa, OK. See your best price in 2 minutes. Licensed local agent, free quotes.`,
-  keywords: ["car insurance Tulsa", "auto insurance Tulsa OK", "cheap car insurance Tulsa", "Oklahoma car insurance", "Tulsa insurance quotes"],
+  description: `Compare car insurance rates from ${carrierCount} carriers in Tulsa, OK. See your best price in 2 minutes. Licensed local Oklahoma agent, free quotes.`,
+  keywords: [
+    "car insurance Tulsa",
+    "auto insurance Tulsa OK",
+    "cheap car insurance Tulsa",
+    "Oklahoma car insurance",
+    "Tulsa insurance quotes",
+  ],
   authors: [{ name: agencyConfig.name }],
   creator: agencyConfig.name,
   publisher: agencyConfig.name,
 
-  // Icons for various platforms
   icons: {
-    icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-    ],
-    shortcut: '/favicon.svg',
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg",
   },
 
-  // Web app manifest
-  manifest: '/site.webmanifest',
+  manifest: "/site.webmanifest",
 
-  // Open Graph for social sharing
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://cheapestcarinsurancetulsa.com",
+    url: "https://cheapestcarinsurancetulsa.com/",
     siteName: agencyConfig.name,
     title: `Cheapest Car Insurance Tulsa, OK | Compare & Save`,
-    description: `Compare car insurance rates from 10+ carriers in Tulsa, OK. See your best price in 2 minutes. Licensed local agent, free quotes.`,
+    description: `Compare car insurance rates from ${carrierCount} carriers in Tulsa, OK. See your best price in 2 minutes. Licensed local Oklahoma agent, free quotes.`,
     images: [
       {
-        url: "https://cheapestcarinsurancetulsa.com/og-home.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Cheapest Car Insurance Tulsa",
+        url: VERIFIED_ENTITY.defaultOgImage.url,
+        width: VERIFIED_ENTITY.defaultOgImage.width,
+        height: VERIFIED_ENTITY.defaultOgImage.height,
+        alt: VERIFIED_ENTITY.defaultOgImage.caption,
       },
     ],
   },
 
-  // Twitter cards
   twitter: {
     card: "summary_large_image",
+    site: "@CheapCarInsLLC",
     title: `Cheapest Car Insurance Tulsa, OK | Compare & Save`,
-    description: `Compare car insurance rates from 10+ carriers in Tulsa, OK. See your best price in 2 minutes.`,
+    description: `Compare car insurance rates from ${carrierCount} carriers in Tulsa, OK. Licensed local Oklahoma agent, free quotes.`,
+    images: [VERIFIED_ENTITY.defaultOgImage.url],
   },
 
-  // Comprehensive robots directives for Google
   robots: {
     index: true,
     follow: true,
@@ -64,189 +74,29 @@ export const metadata: Metadata = {
       index: true,
       follow: true,
       noimageindex: false,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
 
-  // Category for better classification
-  category: 'Insurance',
+  category: "Insurance",
 
-  // Verification for search consoles (add your verification codes)
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
-    // yandex: 'your-yandex-verification',
-    // bing: 'your-bing-verification',
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "",
   },
 
-  // Additional metadata
   other: {
-    'geo.region': 'US-OK',
-    'geo.placename': 'Tulsa',
-    'geo.position': `${agencyConfig.geo.latitude};${agencyConfig.geo.longitude}`,
-    'ICBM': `${agencyConfig.geo.latitude}, ${agencyConfig.geo.longitude}`,
+    "geo.region": "US-OK",
+    "geo.placename": "Tulsa",
+    "geo.position": `${agencyConfig.geo.latitude};${agencyConfig.geo.longitude}`,
+    ICBM: `${agencyConfig.geo.latitude}, ${agencyConfig.geo.longitude}`,
   },
 };
 
-// Enhanced JSON-LD structured data for local SEO
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://cheapestcarinsurancetulsa.com/#website",
-      "url": "https://cheapestcarinsurancetulsa.com/",
-      "name": agencyConfig.name,
-      "inLanguage": "en-US",
-      "publisher": {
-        "@id": "https://cheapestcarinsurancetulsa.com/#organization"
-      }
-    },
-    {
-      "@type": "InsuranceAgency",
-      "@id": "https://cheapestcarinsurancetulsa.com/#organization",
-      "name": agencyConfig.name,
-      "legalName": agencyConfig.legalName,
-      "description": `Compare auto insurance from ${carrierCount} carriers in Tulsa, OK. Licensed independent agency serving Tulsa County and Northeast Oklahoma.`,
-      "url": "https://cheapestcarinsurancetulsa.com/",
-      "logo": "https://cheapestcarinsurancetulsa.com/logo.jpg",
-      "image": "https://cheapestcarinsurancetulsa.com/og-home.jpg",
-      "telephone": agencyConfig.phone,
-      "email": agencyConfig.email,
-      "hasCredential": {
-        "@type": "EducationalOccupationalCredential",
-        "credentialCategory": "Insurance Agency License",
-        "name": "Oklahoma Insurance License",
-        "identifier": agencyConfig.oklahomaLicenseNumber,
-        "recognizedBy": {
-          "@type": "GovernmentOrganization",
-          "name": "Oklahoma Insurance Department",
-          "url": "https://www.oid.ok.gov/"
-        }
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": agencyConfig.address.street,
-        "addressLocality": agencyConfig.address.city,
-        "addressRegion": agencyConfig.address.state,
-        "postalCode": agencyConfig.address.zip,
-        "addressCountry": "US"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": agencyConfig.geo.latitude,
-        "longitude": agencyConfig.geo.longitude
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": agencyConfig.hours.weekdays.open,
-          "closes": agencyConfig.hours.weekdays.close
-        }
-      ],
-      "areaServed": [
-        ...serviceAreas.primary.map(area => ({
-          "@type": "City",
-          "name": area.city,
-          "containedInPlace": {
-            "@type": "State",
-            "name": "Oklahoma"
-          }
-        })),
-        {
-          "@type": "AdministrativeArea",
-          "name": "Tulsa County"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "Northeast Oklahoma"
-        }
-      ],
-      "serviceType": [
-        "Auto Insurance",
-        "Car Insurance",
-        "Vehicle Insurance",
-        "Liability Insurance",
-        "Full Coverage Insurance"
-      ],
-      "sameAs": [
-        agencyConfig.social.facebook,
-        agencyConfig.google.businessUrl
-      ],
-      "founder": {
-        "@type": "Person",
-        "@id": "https://cheapestcarinsurancetulsa.com/#founder",
-        "name": founderConfig.name,
-        "jobTitle": founderConfig.title,
-        "description": founderConfig.shortBio,
-        "hasCredential": {
-          "@type": "EducationalOccupationalCredential",
-          "credentialCategory": "license",
-          "name": "Oklahoma Insurance License",
-          "identifier": founderConfig.credentials[0]?.number,
-          "recognizedBy": {
-            "@type": "Organization",
-            "name": "Oklahoma Insurance Department",
-            "url": "https://www.oid.ok.gov/"
-          }
-        }
-      },
-      "knowsAbout": [
-        "Auto Insurance",
-        "Car Insurance",
-        "Oklahoma Insurance Law",
-        "Insurance Rate Comparison",
-        "Liability Insurance",
-        "Full Coverage Insurance",
-        "Uninsured Motorist Coverage"
-      ],
-      "slogan": `Compare Car Insurance from ${carrierCount} Carriers`,
-      "foundingLocation": {
-        "@type": "Place",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Tulsa",
-          "addressRegion": "OK",
-          "addressCountry": "US"
-        }
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": agencyConfig.google.rating,
-        "reviewCount": agencyConfig.google.reviewCount,
-        "bestRating": 5,
-        "worstRating": 1
-      },
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Car Insurance Services",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Liability Car Insurance",
-              "description": "Oklahoma minimum coverage 25/50/25"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Full Coverage Car Insurance",
-              "description": "Comprehensive and collision coverage"
-            }
-          }
-        ]
-      },
-      "priceRange": "$$"
-    }
-  ]
-};
-
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+// Unified global @graph JSON-LD (WebSite + SearchAction, Logo, DefaultImage, Founder, InsuranceAgency)
+// Strictly excludes sitewide self-serving aggregateRating and invalid serviceType on InsuranceAgency.
+const globalGraph = buildGlobalGraph({ enableSearchAction: true });
 
 export default function RootLayout({
   children,
@@ -254,20 +104,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable}>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        {/* Harbor SEO - AI-optimized titles, descriptions, and schema */}
-        <Script
-          id="harbor-seo"
-          data-harbor-site="nd7ae1tp1kj5ykvkkm8bz1hv9d80hqh8"
-          src="https://outgoing-oyster-428.convex.site/api/harbor-seo.js?siteId=nd7ae1tp1kj5ykvkkm8bz1hv9d80hqh8"
-          strategy="beforeInteractive"
-          async
-        />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://www.clarity.ms" />
+        <JsonLd id="schema-global" data={globalGraph} />
         {/* Google Tag Manager */}
         <Script id="gtm-script" strategy="afterInteractive">
           {`
@@ -286,7 +127,7 @@ export default function RootLayout({
             src="https://www.googletagmanager.com/ns.html?id=GTM-NQ76MQPF"
             height="0"
             width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
+            style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
         {/* Microsoft Clarity - Heatmaps & Analytics */}
@@ -304,10 +145,9 @@ export default function RootLayout({
           }}
         />
         <Header />
-        <main className="min-h-screen">
-          {children}
-        </main>
+        <main className="min-h-screen">{children}</main>
         <Footer />
+        <StickyMobileCta />
       </body>
     </html>
   );

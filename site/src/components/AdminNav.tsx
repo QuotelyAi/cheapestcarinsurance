@@ -66,7 +66,12 @@ const menuSections: MenuSection[] = [
 export default function AdminNav() {
   const router = useRouter();
   const pathname = usePathname();
-  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [openMenuState, setOpenMenuState] = useState<{
+    pathname: string;
+    label: string;
+  } | null>(null);
+  const openMenu =
+    openMenuState?.pathname === pathname ? openMenuState.label : null;
   const menuRef = useRef<HTMLDivElement>(null);
 
   const handleLogout = async () => {
@@ -77,17 +82,13 @@ export default function AdminNav() {
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setOpenMenu(null);
+        setOpenMenuState(null);
       }
     };
 
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
-
-  useEffect(() => {
-    setOpenMenu(null);
-  }, [pathname]);
 
   return (
     <nav className="bg-white shadow-sm border-b border-gray-200">
@@ -117,7 +118,13 @@ export default function AdminNav() {
               <div key={section.label} className="relative">
                 <button
                   type="button"
-                  onClick={() => setOpenMenu(openMenu === section.label ? null : section.label)}
+                  onClick={() =>
+                    setOpenMenuState(
+                      openMenu === section.label
+                        ? null
+                        : { pathname, label: section.label }
+                    )
+                  }
                   className={`flex items-center space-x-1 px-3 py-2 rounded-md text-sm font-medium ${
                     openMenu === section.label
                       ? 'bg-gray-100 text-gray-900'
@@ -142,6 +149,7 @@ export default function AdminNav() {
                       <Link
                         key={item.href}
                         href={item.href}
+                        onClick={() => setOpenMenuState(null)}
                         className={`block px-4 py-2 text-sm hover:bg-gray-100 ${
                           pathname === item.href
                             ? 'text-blue-600 bg-blue-50'

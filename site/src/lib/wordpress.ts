@@ -5,6 +5,11 @@ import path from 'path';
 const CONTENT_DIR = path.join(process.cwd(), 'content');
 
 // Types
+export interface WPFAQ {
+  question: string;
+  answer: string;
+}
+
 export interface WPPost {
   id: number;
   slug: string;
@@ -19,6 +24,9 @@ export interface WPPost {
   author: number;
   status: string;
   meta_description?: string;
+  quickAnswer?: string;
+  keyTakeaways?: string[];
+  faqs?: WPFAQ[];
 }
 
 export interface WPPage {
@@ -85,13 +93,25 @@ function loadJSON<T>(filename: string): T {
   return JSON.parse(content);
 }
 
+// Load published posts helper (filters out drafts/private posts everywhere)
+function getPublishedPostsSync(): WPPost[] {
+  if (!postsCache) {
+    postsCache = loadJSON<WPPost[]>('posts.json').filter(post => post.status === 'publish');
+  }
+  return postsCache;
+}
+
+// Load published pages helper
+function getPublishedPagesSync(): WPPage[] {
+  if (!pagesCache) {
+    pagesCache = loadJSON<WPPage[]>('pages.json').filter(page => page.status === 'publish');
+  }
+  return pagesCache;
+}
+
 // Posts
 export async function getPosts(params: { per_page?: number; page?: number; categories?: number; tags?: number } = {}): Promise<WPPost[]> {
-  if (!postsCache) {
-    postsCache = loadJSON<WPPost[]>('posts.json');
-  }
-
-  let posts = [...postsCache];
+  let posts = [...getPublishedPostsSync()];
 
   // Filter by category
   if (params.categories) {
@@ -113,33 +133,24 @@ export async function getPosts(params: { per_page?: number; page?: number; categ
 }
 
 export async function getPostBySlug(slug: string): Promise<WPPost | null> {
-  if (!postsCache) {
-    postsCache = loadJSON<WPPost[]>('posts.json');
-  }
-  return postsCache.find(post => post.slug === slug) || null;
+  return getPublishedPostsSync().find(post => post.slug === slug) || null;
 }
 
 export async function getAllPosts(): Promise<WPPost[]> {
-  if (!postsCache) {
-    postsCache = loadJSON<WPPost[]>('posts.json');
-  }
-  return postsCache;
+  return getPublishedPostsSync();
+}
+
+export async function getPublishedPosts(): Promise<WPPost[]> {
+  return getPublishedPostsSync();
 }
 
 export async function getAllPostSlugs(): Promise<string[]> {
-  if (!postsCache) {
-    postsCache = loadJSON<WPPost[]>('posts.json');
-  }
-  return postsCache.map(post => post.slug);
+  return getPublishedPostsSync().map(post => post.slug);
 }
 
 // Pages
 export async function getPages(params: { per_page?: number; page?: number; parent?: number } = {}): Promise<WPPage[]> {
-  if (!pagesCache) {
-    pagesCache = loadJSON<WPPage[]>('pages.json');
-  }
-
-  let pages = [...pagesCache];
+  let pages = [...getPublishedPagesSync()];
 
   // Filter by parent
   if (params.parent !== undefined) {
@@ -156,24 +167,15 @@ export async function getPages(params: { per_page?: number; page?: number; paren
 }
 
 export async function getPageBySlug(slug: string): Promise<WPPage | null> {
-  if (!pagesCache) {
-    pagesCache = loadJSON<WPPage[]>('pages.json');
-  }
-  return pagesCache.find(page => page.slug === slug) || null;
+  return getPublishedPagesSync().find(page => page.slug === slug) || null;
 }
 
 export async function getAllPages(): Promise<WPPage[]> {
-  if (!pagesCache) {
-    pagesCache = loadJSON<WPPage[]>('pages.json');
-  }
-  return pagesCache;
+  return getPublishedPagesSync();
 }
 
 export async function getAllPageSlugs(): Promise<string[]> {
-  if (!pagesCache) {
-    pagesCache = loadJSON<WPPage[]>('pages.json');
-  }
-  return pagesCache.map(page => page.slug);
+  return getPublishedPagesSync().map(page => page.slug);
 }
 
 // Media
@@ -236,12 +238,8 @@ export async function getFeaturedImageUrl(mediaId: number): Promise<string | nul
 
 // Get related posts based on shared categories, falling back to recent posts
 export async function getRelatedPosts(currentPost: WPPost, limit: number = 3): Promise<WPPost[]> {
-  if (!postsCache) {
-    postsCache = loadJSON<WPPost[]>('posts.json');
-  }
-
   // Filter out the current post
-  const otherPosts = postsCache.filter(p => p.id !== currentPost.id);
+  const otherPosts = getPublishedPostsSync().filter(p => p.id !== currentPost.id);
 
   // Score posts by shared categories and tags
   const scoredPosts = otherPosts.map(post => {
@@ -277,11 +275,7 @@ export async function getRelatedPosts(currentPost: WPPost, limit: number = 3): P
 
 // Get recent posts (excluding a specific post if provided)
 export async function getRecentPosts(limit: number = 5, excludeSlug?: string): Promise<WPPost[]> {
-  if (!postsCache) {
-    postsCache = loadJSON<WPPost[]>('posts.json');
-  }
-
-  let posts = [...postsCache];
+  let posts = [...getPublishedPostsSync()];
 
   if (excludeSlug) {
     posts = posts.filter(p => p.slug !== excludeSlug);

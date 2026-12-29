@@ -1,6 +1,20 @@
 import Link from 'next/link';
-import { agencyConfig, serviceAreas, oklahomaCompliance, carrierCount } from '@/lib/config';
+import JsonLd from '@/components/JsonLd';
+import TulsaCityHubLinks from '@/components/TulsaCityHubLinks';
+import CoveragePillarLinks from '@/components/CoveragePillarLinks';
+import { agencyConfig, oklahomaCompliance, carrierCount } from '@/lib/config';
 import { cityDataMap } from '@/lib/cityData';
+import {
+  buildBreadcrumbNode,
+  buildCityAreaServed,
+  buildFaqNode,
+  buildGraph,
+  buildHowToNode,
+  buildServiceNode,
+  buildWebPageNode,
+  SCHEMA_IDS,
+  toCanonicalUrl,
+} from '@/lib/schema';
 
 interface LocationPageProps {
   city: string;
@@ -9,36 +23,17 @@ interface LocationPageProps {
   driveTime: string;
 }
 
-const featuredGuides = [
-  {
-    href: '/blog/cheapest-auto-insurance-tulsa-online-quotes-2027',
-    title: 'Cheapest Auto Insurance in Tulsa: How to Compare Online Quotes for 2027',
-    summary: 'Step-by-step guide to comparing Oklahoma carriers online for liability and full coverage.',
-  },
-  {
-    href: '/blog/cheap-auto-insurance-no-deposit-low-down-payment-tulsa',
-    title: 'Low Down Payment & "No Deposit" Car Insurance in Tulsa: What Actually Exists',
-    summary: 'How Oklahoma monthly payment plans and first-month down payments really work.',
-  },
-  {
-    href: '/blog/same-day-car-insurance-online-oklahoma',
-    title: 'Same-Day Car Insurance in Oklahoma: How to Get Covered Online Today',
-    summary: 'What you need to bind personal auto coverage online and get digital proof of insurance fast.',
-  },
-  {
-    href: '/blog/cheap-car-insurance-oklahoma-city-and-tulsa-rate-guide',
-    title: 'Cheapest Car Insurance in Oklahoma City & Tulsa: Comparing Metro Rates',
-    summary: 'How ZIP code, commute corridors, and weather risks influence 2026–2027 Oklahoma premiums.',
-  },
-];
-
-export default function LocationPage({ city, county, slug }: LocationPageProps) {
+export default function LocationPage({ city, county, slug, driveTime }: LocationPageProps) {
   const cityData = cityDataMap[slug];
-  const pageUrl = `https://cheapestcarinsurancetulsa.com/car-insurance-${slug}`;
+  const path = `/car-insurance-${slug}`;
+  const pageUrl = toCanonicalUrl(path);
+  const displayCounty = cityData?.county ?? county;
+  const displayDriveTime = cityData?.driveTime ?? driveTime;
+  const zipList = cityData?.zipCodes.join(', ') ?? '';
   const faqs = cityData?.uniqueContent.faqQuestions ?? [
     {
       question: `What are the minimum car insurance limits in ${city}, Oklahoma?`,
-      answer: `Oklahoma law requires personal auto drivers in ${city} to carry at least 25/50/25 liability coverage ($25,000 bodily injury per person, $50,000 per accident, and $25,000 property damage).`,
+      answer: `Oklahoma law (47 O.S. § 7-601) requires personal auto drivers in ${city} to carry at least 25/50/25 liability coverage ($25,000 bodily injury per person, $50,000 per accident, and $25,000 property damage).`,
     },
     {
       question: `How can I compare car insurance quotes in ${city} online?`,
@@ -46,278 +41,389 @@ export default function LocationPage({ city, county, slug }: LocationPageProps) 
     },
   ];
 
-  // Clean WebPage + BreadcrumbList + FAQPage JSON-LD (no duplicate InsuranceAgency)
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebPage',
-        '@id': `${pageUrl}#webpage`,
-        url: pageUrl,
-        name: `Cheap Car Insurance in ${city}, Oklahoma (2026–2027)`,
-        description: `Compare 2026–2027 personal auto insurance rates in ${city}, OK from ${carrierCount} carriers. Fast online quotes for Oklahoma 25/50/25 liability and full coverage.`,
-        inLanguage: 'en-US',
-        isPartOf: {
-          '@id': 'https://cheapestcarinsurancetulsa.com/#website',
-        },
-        about: {
-          '@id': 'https://cheapestcarinsurancetulsa.com/#organization',
-        },
-        breadcrumb: {
-          '@id': `${pageUrl}#breadcrumb`,
-        },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: 'https://cheapestcarinsurancetulsa.com/',
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: `Car Insurance ${city}, OK`,
-            item: pageUrl,
-          },
-        ],
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': `${pageUrl}#faq`,
-        mainEntity: faqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.answer,
-          },
-        })),
-      },
-    ],
-  };
+  const pageTitle = `Cheap Car Insurance in ${city}, Oklahoma (2026–2027)`;
+  const pageDescription = `Compare personal auto insurance in ${city}, OK${zipList ? ` (${zipList})` : ''} from ${carrierCount} Oklahoma carriers. Side-by-side 25/50/25 liability, full coverage, and SR-22 quotes from a licensed agency (#${agencyConfig.oklahomaLicenseNumber}).`;
+
+  const graph = buildGraph([
+    buildWebPageNode({
+      path,
+      name: pageTitle,
+      description: pageDescription,
+      hasBreadcrumb: true,
+      primaryImageId: SCHEMA_IDS.defaultImage,
+      datePublished: '2025-01-15',
+      dateModified: '2026-12-29',
+      reviewedByFounder: true,
+      speakableSelectors: ['h1', '.quick-answer'],
+    }),
+    buildBreadcrumbNode(pageUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'Oklahoma Car Insurance', path: '/cheap-car-insurance-oklahoma' },
+      { name: `Car Insurance ${city}, OK`, path },
+    ]),
+    buildServiceNode({
+      pageUrl,
+      name: `${city}, OK Personal Auto Insurance Comparison`,
+      serviceType: 'Auto Insurance',
+      category: 'Auto Insurance',
+      description: pageDescription,
+      areaServed: buildCityAreaServed(slug),
+    }),
+    cityData?.uniqueContent.quotingSteps.length
+      ? buildHowToNode({
+          pageUrl,
+          name: `How to Compare Cheap Car Insurance Quotes in ${city}, OK`,
+          description: `Step-by-step guide for ${city} drivers to compare ${carrierCount} Oklahoma auto insurance carriers side by side.`,
+          totalTime: 'PT5M',
+          steps: cityData.uniqueContent.quotingSteps.map((step, idx) => ({
+            name: step.title,
+            text: step.detail,
+            anchorId: `step-${idx + 1}`,
+          })),
+        })
+      : null,
+    buildFaqNode(pageUrl, faqs),
+  ]);
+
+  const cleanPhoneHref = `tel:${agencyConfig.phone.replace(/\D/g, '')}`;
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+      <JsonLd id="schema-page" data={graph} />
 
-      <div className="min-h-screen">
+      <div className="min-h-screen bg-white">
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-blue-900 to-blue-700 text-white py-16">
+        <section className="bg-gradient-to-br from-blue-900 to-blue-700 text-white py-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" className="mb-6">
-              <ol className="flex items-center space-x-2 text-sm text-blue-200">
-                <li><Link href="/" className="hover:text-white">Home</Link></li>
-                <li>/</li>
-                <li>Car Insurance {city}, OK</li>
+            <nav aria-label="Breadcrumb" className="mb-5">
+              <ol className="flex flex-wrap items-center gap-2 text-sm text-blue-200">
+                <li>
+                  <Link href="/" className="hover:text-white">
+                    Home
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li>
+                  <Link href="/cheap-car-insurance-oklahoma" className="hover:text-white">
+                    Oklahoma
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li className="text-white font-medium">Car Insurance {city}, OK</li>
               </ol>
             </nav>
-            <div className="max-w-3xl">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                Cheap Car Insurance in {city}, Oklahoma (2026–2027)
+
+            <div className="max-w-4xl">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-5 leading-tight">
+                {pageTitle}
               </h1>
-              <p className="text-xl text-blue-100 mb-8">
-                Compare personal auto insurance rates from {carrierCount} carriers for {city} drivers online.
-                Side-by-side Oklahoma 25/50/25 liability and full coverage quotes from a licensed agency serving {county} County (OK License #{agencyConfig.oklahomaLicenseNumber}).
+              <p className="text-lg sm:text-xl text-blue-100 mb-6 leading-relaxed">
+                Compare personal auto insurance from {carrierCount} Oklahoma carriers for {city} drivers
+                {zipList ? ` in ZIP ${cityData && cityData.zipCodes.length > 1 ? 'codes' : 'code'} ${zipList}` : ''}.
+                Independent quotes for Oklahoma 25/50/25 liability, full coverage, uninsured motorist, and SR-22 filings
+                serving {displayCounty} County (OK License #{agencyConfig.oklahomaLicenseNumber}).
               </p>
+
+              {cityData && (
+                <div className="flex flex-wrap gap-2 mb-7 text-xs sm:text-sm">
+                  <span className="bg-blue-800/80 border border-blue-400/30 px-3 py-1 rounded-full">
+                    ZIP: {zipList}
+                  </span>
+                  <span className="bg-blue-800/80 border border-blue-400/30 px-3 py-1 rounded-full">
+                    {displayCounty} County
+                  </span>
+                  <span className="bg-blue-800/80 border border-blue-400/30 px-3 py-1 rounded-full">
+                    Pop. {cityData.population}
+                  </span>
+                  <span className="bg-blue-800/80 border border-blue-400/30 px-3 py-1 rounded-full">
+                    {displayDriveTime} from our Tulsa office
+                  </span>
+                </div>
+              )}
+
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
                   href="/quote"
                   className="inline-block bg-white text-blue-900 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-50 transition-colors text-center"
                 >
-                  Get Your Free Online Quote
+                  Compare {carrierCount} {city} Carriers
                 </Link>
-                <Link
-                  href="/estimate"
+                <a
+                  href={cleanPhoneHref}
                   className="inline-block bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/10 transition-colors text-center"
                 >
-                  Estimate Your Rate
-                </Link>
+                  Call {agencyConfig.phone}
+                </a>
               </div>
             </div>
           </div>
         </section>
 
         {/* Main Content */}
-        <section className="py-16">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="prose prose-lg max-w-none">
-              <h2>Personal Car Insurance for {city} Residents</h2>
-              <p>
-                Looking for affordable personal auto insurance in {city}, Oklahoma for 2026–2027? As a licensed
-                independent Oklahoma insurance agency (License #{agencyConfig.oklahomaLicenseNumber}), we compare
-                rates from {carrierCount} carriers online so {city} drivers can review liability and full coverage
-                options side by side without calling multiple companies.
-              </p>
-              <p>
-                Whether you live in {city} proper or anywhere in {county} County, you can{' '}
-                <Link href="/quote" className="text-blue-600 hover:text-blue-700 font-medium">
-                  start a fast online quote
-                </Link>{' '}
-                or preview ballpark costs with our{' '}
-                <Link href="/estimate" className="text-blue-600 hover:text-blue-700 font-medium">
-                  Oklahoma auto insurance estimator
-                </Link>.
-              </p>
+        <article className="py-12 sm:py-16">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            {/* Featured Snippet Direct Answer Box */}
+            {cityData && (
+              <section
+                aria-label="Quick Answer"
+                className="quick-answer bg-blue-50 border-l-4 border-blue-700 rounded-r-xl p-6 shadow-sm"
+                data-speakable="true"
+              >
+                <h2 className="text-lg font-bold text-blue-950 mb-2">
+                  {cityData.quickAnswerQuestion}
+                </h2>
+                <p className="text-gray-800 leading-relaxed m-0">{cityData.quickAnswer}</p>
+              </section>
+            )}
 
-              {cityData && (
-                <>
-                  <p>{cityData.uniqueContent.paragraph1}</p>
-                  <p>{cityData.uniqueContent.paragraph2}</p>
-                </>
-              )}
+            {/* Hyper-Local Market Overview */}
+            {cityData && (
+              <section className="space-y-4">
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">
+                  Local Car Insurance Overview for {city}, Oklahoma
+                </h2>
+                <p className="text-gray-700 text-lg leading-relaxed">{cityData.uniqueContent.paragraph1}</p>
+                <p className="text-gray-700 text-lg leading-relaxed">{cityData.uniqueContent.paragraph2}</p>
 
-              <h3>Why {city} Drivers Compare Quotes With Us</h3>
-              <ul>
-                <li><strong>Fast Online Quotes:</strong> Compare personal auto options online in minutes or call {agencyConfig.phone}</li>
-                <li><strong>{carrierCount} Carrier Partners:</strong> Compare GEICO, Progressive, Safeco, Mercury, Bristol West, National General, Equity, Harbor, Falcon, and Assurance America</li>
-                <li><strong>Oklahoma Licensed:</strong> Licensed by the Oklahoma Insurance Department (OK License #{agencyConfig.oklahomaLicenseNumber})</li>
-                <li><strong>No Obligation:</strong> Review 25/50/25 liability and full coverage rates side by side before you bind</li>
-              </ul>
-
-              <h3>Oklahoma Car Insurance Requirements (25/50/25)</h3>
-              <p>
-                All {city} drivers must carry minimum personal auto liability insurance as required by Oklahoma law:
-              </p>
-              <ul>
-                <li><strong>${oklahomaCompliance.minimumCoverage.bodilyInjuryPerPerson.toLocaleString()}</strong> per person for bodily injury</li>
-                <li><strong>${oklahomaCompliance.minimumCoverage.bodilyInjuryPerAccident.toLocaleString()}</strong> per accident for bodily injury</li>
-                <li><strong>${oklahomaCompliance.minimumCoverage.propertyDamage.toLocaleString()}</strong> for property damage</li>
-              </ul>
-              <p>
-                This is commonly called &quot;25/50/25&quot; minimum liability coverage. Many {city} drivers
-                choose higher liability limits or full coverage for stronger protection against severe Oklahoma
-                weather and highway collisions, and we help you compare both options clearly.
-              </p>
-
-              <h3>Personal Auto Coverage Options for {city} Drivers</h3>
-              <ul>
-                <li><strong>25/50/25 Liability Insurance</strong> &ndash; Meets Oklahoma&apos;s legal minimum requirements</li>
-                <li><strong>Full Coverage</strong> &ndash; Combines liability with comprehensive and collision coverage</li>
-                <li><strong>Uninsured / Underinsured Motorist</strong> &ndash; Helps protect you if hit by an uninsured driver</li>
-                <li><strong>SR-22 Filing Support</strong> &ndash; Electronic filing options for Oklahoma drivers who need proof of financial responsibility</li>
-              </ul>
-
-              <div className="bg-blue-50 border-l-4 border-blue-500 p-6 my-8">
-                <h4 className="text-blue-900 font-semibold mb-2">Serving {city} &amp; All of {county} County Online</h4>
-                <p className="text-blue-800 mb-0">
-                  Our licensed Oklahoma agency (OK License #{agencyConfig.oklahomaLicenseNumber}) helps drivers across {city} and {county} County compare personal auto coverage online or by phone at{' '}
-                  <a href={`tel:${agencyConfig.phone.replace(/\D/g, '')}`} className="text-blue-900 underline font-medium">
-                    {agencyConfig.phone}
-                  </a>.
-                </p>
-              </div>
-
-              <h3>Frequently Asked Questions About {city} Car Insurance</h3>
-              <div className="space-y-6 not-prose my-6">
-                {faqs.map((faq, index) => (
-                  <div key={index} className="bg-gray-50 p-5 rounded-lg border border-gray-200">
-                    <h4 className="font-semibold text-gray-900 text-lg mb-2">{faq.question}</h4>
-                    <p className="text-gray-700 leading-relaxed">{faq.answer}</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                  <div className="bg-gray-50 border border-gray-200 rounded-xl p-6">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                      {city} Commute Corridors &amp; Traffic Patterns
+                    </h3>
+                    <p className="text-gray-700 text-sm leading-relaxed mb-4">
+                      {cityData.uniqueContent.commuteAndTraffic}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {cityData.highways.map((hwy) => (
+                        <span
+                          key={hwy}
+                          className="text-xs font-medium bg-white border border-gray-300 text-gray-700 px-2.5 py-1 rounded-md"
+                        >
+                          {hwy}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                ))}
-              </div>
 
-              <h3>2026–2027 Oklahoma Car Insurance Guides</h3>
-              <p>
-                Want to dig deeper before requesting a quote? Explore our latest Oklahoma auto insurance guides:
-              </p>
-              <ul>
-                {featuredGuides.map((guide) => (
-                  <li key={guide.href}>
-                    <Link href={guide.href} className="text-blue-600 hover:text-blue-700 font-medium">
-                      {guide.title}
-                    </Link>{' '}
-                    &ndash; {guide.summary}
-                  </li>
-                ))}
-              </ul>
+                  <div className="bg-gray-50 border border-gray-200 rounded-xl p-6">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                      {city} Weather, Hail &amp; Claims Profile
+                    </h3>
+                    <p className="text-gray-700 text-sm leading-relaxed mb-4">
+                      {cityData.uniqueContent.weatherAndClaims}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {cityData.neighborhoods.map((area) => (
+                        <span
+                          key={area}
+                          className="text-xs font-medium bg-blue-50 border border-blue-200 text-blue-900 px-2.5 py-1 rounded-md"
+                        >
+                          {area}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
+            )}
 
-              <h2>Get Your {city} Car Insurance Quote Online</h2>
-              <p>
-                Ready to compare 2026–2027 car insurance rates in {city}?{' '}
-                <Link href="/quote" className="text-blue-600 hover:text-blue-700 font-medium">
-                  Request a free online quote
-                </Link>, try our{' '}
-                <Link href="/estimate" className="text-blue-600 hover:text-blue-700 font-medium">
-                  instant rate estimator
-                </Link>, or call{' '}
-                <a href={`tel:${agencyConfig.phone.replace(/\D/g, '')}`}>{agencyConfig.phone}</a> to review
-                personal auto options from {carrierCount} carriers.
-              </p>
-            </div>
+            {/* Semantic Table 1: Local ZIP Code & Corridor Risk Matrix */}
+            {cityData && cityData.uniqueContent.zipRiskTable.length > 0 && (
+              <section>
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+                  {city} ZIP Code &amp; Corridor Risk Comparison
+                </h2>
+                <p className="text-gray-600 mb-5">
+                  Oklahoma auto insurers evaluate garaging addresses by local corridor congestion, weather losses, and
+                  repair severity. Here is how coverage priorities break down across {city}:
+                </p>
+                <div className="overflow-x-auto border border-gray-200 rounded-xl shadow-sm">
+                  <table className="min-w-full divide-y divide-gray-200 text-left text-sm">
+                    <caption className="sr-only">
+                      {city}, Oklahoma ZIP code, commute corridor, risk factors, and recommended car insurance focus
+                    </caption>
+                    <thead className="bg-blue-900 text-white">
+                      <tr>
+                        <th scope="col" className="px-4 py-3 font-semibold">{city} Area / Zone</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">ZIP Code</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Primary Corridors</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Local Risk Factors</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Recommended Coverage Focus</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-200 bg-white">
+                      {cityData.uniqueContent.zipRiskTable.map((row) => (
+                        <tr key={row.zone} className="hover:bg-gray-50">
+                          <th scope="row" className="px-4 py-3 font-semibold text-gray-900">
+                            {row.zone}
+                          </th>
+                          <td className="px-4 py-3 text-gray-700 whitespace-nowrap">{row.zipCode}</td>
+                          <td className="px-4 py-3 text-gray-700">{row.corridors}</td>
+                          <td className="px-4 py-3 text-gray-700">{row.riskFactors}</td>
+                          <td className="px-4 py-3 text-gray-800 font-medium">{row.coverageFocus}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
 
-            {/* CTA Box */}
-            <div className="mt-12 bg-gray-50 rounded-xl p-8 text-center">
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                Compare {carrierCount} Carriers for {city}, OK
-              </h3>
-              <p className="text-gray-600 mb-6">
-                Fast online quotes for 25/50/25 liability &amp; full coverage. No obligation. Licensed Oklahoma agency (#{agencyConfig.oklahomaLicenseNumber}).
+            {/* Semantic Table 2: Coverage Tier Breakdown */}
+            {cityData && cityData.uniqueContent.coverageTierTable.length > 0 && (
+              <section>
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+                  Oklahoma Auto Coverage Tiers Compared for {city} Drivers
+                </h2>
+                <p className="text-gray-600 mb-5">
+                  Every vehicle registered in {city} must meet Oklahoma&apos;s compulsory 25/50/25 liability law (47 O.S.
+                  § 7-601). Compare how each coverage tier protects {displayCounty} County drivers:
+                </p>
+                <div className="overflow-x-auto border border-gray-200 rounded-xl shadow-sm">
+                  <table className="min-w-full divide-y divide-gray-200 text-left text-sm">
+                    <caption className="sr-only">
+                      Comparison of Oklahoma liability, full coverage, and SR-22 tiers for {city} drivers
+                    </caption>
+                    <thead className="bg-gray-900 text-white">
+                      <tr>
+                        <th scope="col" className="px-4 py-3 font-semibold">Coverage Tier</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Limits / Deductible</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Best For ({city})</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Local Protection Notes</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-200 bg-white">
+                      {cityData.uniqueContent.coverageTierTable.map((row) => (
+                        <tr key={row.tier} className="hover:bg-gray-50">
+                          <th scope="row" className="px-4 py-3 font-semibold text-gray-900">
+                            {row.tier}
+                          </th>
+                          <td className="px-4 py-3 text-gray-700">{row.limitsOrDeductible}</td>
+                          <td className="px-4 py-3 text-gray-700">{row.bestFor}</td>
+                          <td className="px-4 py-3 text-gray-700">{row.localNote}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className="mt-5 bg-gray-50 border border-gray-200 rounded-xl p-6">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                    How {city} Households Save Across {carrierCount} Oklahoma Carriers
+                  </h3>
+                  <p className="text-gray-700 leading-relaxed m-0">{cityData.uniqueContent.savingsStrategy}</p>
+                </div>
+              </section>
+            )}
+
+            {/* Ordered Quoting Steps (paired 1:1 with HowTo JSON-LD) */}
+            {cityData && cityData.uniqueContent.quotingSteps.length > 0 && (
+              <section>
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">
+                  How to Compare Cheap Car Insurance in {city}, OK ({cityData.uniqueContent.quotingSteps.length} Steps)
+                </h2>
+                <ol className="space-y-4">
+                  {cityData.uniqueContent.quotingSteps.map((step, idx) => (
+                    <li
+                      key={step.title}
+                      id={`step-${idx + 1}`}
+                      className="flex gap-4 bg-white border border-gray-200 rounded-xl p-5 shadow-sm"
+                    >
+                      <span className="flex-shrink-0 w-9 h-9 rounded-full bg-blue-700 text-white font-bold flex items-center justify-center">
+                        {idx + 1}
+                      </span>
+                      <div>
+                        <h3 className="font-semibold text-gray-900 text-lg mb-1">{step.title}</h3>
+                        <p className="text-gray-700 leading-relaxed m-0">{step.detail}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+
+            {/* Local Tulsa Office Proximity & NAP Trust Card */}
+            <section className="bg-blue-50 border border-blue-200 rounded-xl p-6 sm:p-8">
+              <h2 className="text-xl sm:text-2xl font-bold text-blue-950 mb-3">
+                Serving {city} &amp; {displayCounty} County From Our Nearby Tulsa Office
+              </h2>
+              <p className="text-blue-900 leading-relaxed mb-4">
+                <strong>{agencyConfig.legalName}</strong> (Oklahoma Insurance License #{agencyConfig.oklahomaLicenseNumber})
+                is located at{' '}
+                <strong>
+                  {agencyConfig.address.street}, {agencyConfig.address.city}, {agencyConfig.address.state}{' '}
+                  {agencyConfig.address.zip}
+                </strong>
+                —roughly <strong>{displayDriveTime}</strong> from {city}. Quote online 24/7, call{' '}
+                <a href={cleanPhoneHref} className="underline font-semibold">
+                  {agencyConfig.phone}
+                </a>{' '}
+                Monday–Friday (9:00 AM – 5:00 PM), or review all {carrierCount} Oklahoma carriers with a licensed agent.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              {cityData && (
+                <p className="text-sm text-blue-800 mb-4">
+                  <strong>Directions from {city}:</strong> {cityData.drivingDirections}
+                </p>
+              )}
+              <div className="flex flex-wrap gap-3">
                 <Link
                   href="/quote"
-                  className="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+                  className="inline-block bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors"
                 >
-                  Start Free Online Quote
+                  Start Free {city} Quote
                 </Link>
                 <Link
                   href="/estimate"
-                  className="inline-block bg-white text-blue-600 border-2 border-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
+                  className="inline-block bg-white text-blue-800 border border-blue-300 px-6 py-3 rounded-lg font-semibold hover:bg-blue-100 transition-colors"
                 >
-                  Try Rate Estimator
+                  Try Oklahoma Rate Estimator
                 </Link>
+                <a
+                  href={agencyConfig.google.hasMap ?? agencyConfig.google.businessUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block bg-white text-blue-800 border border-blue-300 px-6 py-3 rounded-lg font-semibold hover:bg-blue-100 transition-colors"
+                >
+                  View Office on Google Maps
+                </a>
               </div>
-            </div>
+            </section>
 
-            {/* Other Service Areas */}
-            <div className="mt-12 border-t pt-8">
-              <h4 className="text-lg font-semibold text-gray-900 mb-4">Other Oklahoma Areas We Serve</h4>
-              <div className="flex flex-wrap gap-3">
-                {serviceAreas.primary
-                  .filter(area => area.slug !== slug && area.slug !== 'tulsa')
-                  .map(area => (
-                    <Link
-                      key={area.slug}
-                      href={`/car-insurance-${area.slug}`}
-                      className="text-blue-600 hover:text-blue-700 text-sm bg-blue-50 px-3 py-1 rounded-full"
-                    >
-                      {area.city}
-                    </Link>
-                  ))}
-                <Link href="/car-insurance-oklahoma-city" className="text-blue-600 hover:text-blue-700 text-sm bg-blue-50 px-3 py-1 rounded-full">
-                  Oklahoma City
-                </Link>
-                <Link href="/cheap-car-insurance-oklahoma" className="text-blue-600 hover:text-blue-700 text-sm bg-blue-50 px-3 py-1 rounded-full">
-                  Statewide Oklahoma
-                </Link>
-                <Link href="/" className="text-blue-600 hover:text-blue-700 text-sm bg-blue-50 px-3 py-1 rounded-full">
-                  Tulsa
-                </Link>
+            {/* Visible SSR FAQs (1:1 parity with FAQPage JSON-LD) */}
+            <section>
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">
+                Frequently Asked Questions About {city}, OK Car Insurance
+              </h2>
+              <div className="space-y-4">
+                {faqs.map((faq) => (
+                  <div key={faq.question} className="bg-gray-50 p-5 sm:p-6 rounded-xl border border-gray-200">
+                    <h3 className="font-semibold text-gray-900 text-lg mb-2">{faq.question}</h3>
+                    <p className="text-gray-700 leading-relaxed m-0">{faq.answer}</p>
+                  </div>
+                ))}
               </div>
-            </div>
+            </section>
 
-            {/* Disclaimer */}
-            <div className="mt-8 text-sm text-gray-500 space-y-2">
+            {/* Hub-and-Spoke Internal Links */}
+            <CoveragePillarLinks
+              title={`Explore Oklahoma Auto Coverage Guides for ${city} Drivers`}
+              variant="compact"
+            />
+
+            <TulsaCityHubLinks
+              currentSlug={slug}
+              title="Compare Car Insurance in Nearby Tulsa Metro Cities"
+              showStatewide
+            />
+
+            {/* Compliance Disclosures */}
+            <footer className="border-t border-gray-200 pt-6 text-xs text-gray-500 space-y-2">
               <p>{oklahomaCompliance.disclosures.notAllCarriers}</p>
               <p>{oklahomaCompliance.disclosures.quoteAccuracy}</p>
-            </div>
-
-            {/* Back Link */}
-            <div className="mt-8">
-              <Link href="/" className="text-blue-600 hover:text-blue-700">
-                &larr; Back to Home
-              </Link>
-            </div>
+              <p>{agencyConfig.stats.savingsDisclaimer}</p>
+            </footer>
           </div>
-        </section>
+        </article>
       </div>
     </>
   );

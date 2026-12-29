@@ -1,18 +1,58 @@
 [
   {
     "id": 23,
-    "name": "Cheapest Auto Insurance Oklahoma",
-    "slug": "cheapest-auto-insurance-oklahoma",
-    "description": "",
-    "parent": 0,
-    "count": 6
-  },
-  {
-    "id": 24,
-    "name": "Uncategorized",
-    "slug": "uncategorized",
-    "description": "",
+    "name": "Oklahoma Auto Insurance Guides",
+    "slug": "oklahoma-auto-insurance-guides",
+    "description": "Comprehensive Oklahoma auto insurance laws, requirements, and buyer guides.",
     "parent": 0,
     "count": 12
+  },
+  {
+    "id": 25,
+    "name": "Tulsa Local Rates & Cities",
+    "slug": "tulsa-local-rates-cities",
+    "description": "Local car insurance tips and rate factors for Tulsa and Northeast Oklahoma suburbs.",
+    "parent": 0,
+    "count": 16
+  },
+  {
+    "id": 26,
+    "name": "Coverage Types & Limits",
+    "slug": "coverage-types-limits",
+    "description": "Oklahoma 25/50/25 liability, full coverage, comprehensive, collision, and UM/UIM explained.",
+    "parent": 0,
+    "count": 21
+  },
+  {
+    "id": 27,
+    "name": "High-Risk, DUI & SR-22",
+    "slug": "high-risk-dui-sr22",
+    "description": "SR-22 filings, DUI auto insurance, bad credit, non-owner, and coverage lapse recovery.",
+    "parent": 0,
+    "count": 8
+  },
+  {
+    "id": 28,
+    "name": "Discounts & Money-Saving Tips",
+    "slug": "discounts-money-saving-tips",
+    "description": "Actionable strategies to lower car insurance rates, bundle policies, and compare quotes.",
+    "parent": 0,
+    "count": 31
+  },
+  {
+    "id": 29,
+    "name": "Carrier Comparisons",
+    "slug": "carrier-comparisons",
+    "description": "Side-by-side comparisons of Oklahoma auto insurance carriers and agency options.",
+    "parent": 0,
+    "count": 15
+  },
+  {
+    "id": 30,
+    "name": "Claims, Accidents & Laws",
+    "slug": "claims-accidents-laws",
+    "description": "Oklahoma car accident checklists, filing claims, UVED compliance, and storm readiness.",
+    "parent": 0,
+    "count": 28
   }
 ]

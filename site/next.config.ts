@@ -1,7 +1,10 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  trailingSlash: false,
+  poweredByHeader: false,
   images: {
+    formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       {
         protocol: 'https',
@@ -15,7 +18,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Enable static exports for Vercel
   output: 'standalone',
 };
 

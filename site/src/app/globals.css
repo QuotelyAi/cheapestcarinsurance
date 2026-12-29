@@ -4,6 +4,9 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --brand-primary: #2563eb;
+  --brand-primary-dark: #1d4ed8;
+  --focus-ring: #2563eb;
 }
 
 @theme inline {
@@ -12,13 +15,113 @@
   --font-sans: var(--font-inter);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  }
+
+  /* Accessible high-contrast keyboard focus states without mouse-click outlines */
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:not([tabindex="-1"]):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+
+  /* Crisp numeric alignment across all semantic SSR comparison tables */
+  table {
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Native <details>/<summary> FAQ accordion polish */
+  details > summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details > summary::marker {
+    content: "";
+  }
+
+  /* Progressive smooth height reveal for native <details> in modern browsers */
+  @supports (interpolate-size: allow-keywords) {
+    :root {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition:
+        block-size 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 180ms ease,
+        content-visibility 220ms allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+
+  /* Reserve footer clearance on mobile so the sticky CTA bar never covers legal links */
+  @media (max-width: 767px) {
+    footer {
+      padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
 }
 
-/* WordPress Content Styling */
+/* Direct-answer / Featured Snippet callout boxes */
+@layer components {
+  .quick-answer,
+  .direct-answer {
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px -12px rgba(37, 99, 235, 0.22);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .quick-answer:hover,
+  .direct-answer:hover {
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), 0 10px 24px -12px rgba(37, 99, 235, 0.28);
+  }
+}
+
+/* Respect user motion preferences across smooth scroll and native accordion transitions */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after,
+  details::details-content {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* WordPress & Prose Content Styling (including clean semantic tables) */
 .prose img {
   border-radius: 0.5rem;
 }
@@ -30,6 +133,46 @@ body {
 
 .prose a:hover {
   text-decoration: underline;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.prose thead {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+.prose thead th {
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #1e293b;
+}
+
+.prose tbody td,
+.prose tbody th {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+
+.prose tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.prose tbody tr:hover {
+  background-color: #eff6ff;
 }
 
 /* WordPress Block Styling */
@@ -49,4 +192,50 @@ body {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+/* Print-clean styles for Tulsa & Oklahoma auto insurance guides */
+@media print {
+  header,
+  footer,
+  .sticky-mobile-cta,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: underline;
+  }
+
+  .quick-answer,
+  .direct-answer,
+  details,
+  table,
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  details::details-content {
+    block-size: auto !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+  }
+
+  table {
+    border: 1px solid #9ca3af !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
 }

@@ -1,23 +1,40 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import JsonLd from '@/components/JsonLd';
 import { agencyConfig, founderConfig, editorialStandards, authoritativeSources } from '@/lib/config';
+import { buildMetadata } from '@/lib/seo';
+import { buildBreadcrumbNode, buildGraph, buildWebPageNode, SCHEMA_IDS } from '@/lib/schema';
 
-export const metadata: Metadata = {
+const PAGE_PATH = '/editorial-standards';
+const PAGE_DESCRIPTION =
+  'Learn about our editorial standards, fact-checking process, and commitment to providing accurate, helpful insurance information for Oklahoma drivers.';
+
+export const metadata: Metadata = buildMetadata({
   title: 'Editorial Standards | How We Create Trustworthy Content',
-  description: 'Learn about our editorial standards, fact-checking process, and commitment to providing accurate, helpful insurance information for Oklahoma drivers.',
-  alternates: {
-    canonical: 'https://cheapestcarinsurancetulsa.com/editorial-standards',
-  },
-  openGraph: {
-    title: 'Editorial Standards | Cheapest Car Insurance Tulsa',
-    description: 'Our commitment to accuracy, transparency, and trustworthy insurance content.',
-    type: 'website',
-  },
-};
+  description: PAGE_DESCRIPTION,
+  path: PAGE_PATH,
+});
 
 export default function EditorialStandardsPage() {
+  const pageGraph = buildGraph([
+    buildWebPageNode({
+      path: PAGE_PATH,
+      name: `Editorial Standards | ${agencyConfig.name}`,
+      description: PAGE_DESCRIPTION,
+      hasBreadcrumb: true,
+      primaryImageId: SCHEMA_IDS.defaultImage,
+      reviewedByFounder: true,
+      dateModified: '2026-12-29',
+    }),
+    buildBreadcrumbNode(PAGE_PATH, [
+      { name: 'Home', path: '/' },
+      { name: 'Editorial Standards', path: PAGE_PATH },
+    ]),
+  ]);
+
   return (
     <div className="min-h-screen">
+      <JsonLd id="schema-page" data={pageGraph} />
       {/* Hero */}
       <section className="bg-gradient-to-br from-blue-900 to-blue-700 text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

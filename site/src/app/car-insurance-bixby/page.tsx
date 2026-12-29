@@ -1,33 +1,26 @@
 import { Metadata } from 'next';
 import LocationPage from '@/components/LocationPage';
 import { carrierCount } from '@/lib/config';
+import { buildMetadata } from '@/lib/seo';
 
 const city = 'Bixby';
-const county = 'Tulsa';
+const county = 'Tulsa & Wagoner';
 const slug = 'bixby';
-const driveTime = '18 minutes';
+const driveTime = '14–18 minutes';
 
-export const metadata: Metadata = {
-  title: {
-    absolute: `Cheap Car Insurance ${city}, OK (2026–2027) | Online Quotes`,
-  },
-  description: `Compare ${city}, OK car insurance quotes for 2026–2027 from ${carrierCount} carriers. Fast online 25/50/25 liability & full coverage comparison from a licensed OK agency.`,
+export const metadata: Metadata = buildMetadata({
+  title: `Cheap Car Insurance ${city}, OK (2026–2027) | Quotes`,
+  absoluteTitle: true,
+  description: `Compare ${city}, OK (74008) car insurance quotes from ${carrierCount} carriers. Fast online 25/50/25 liability, hail full coverage & bundles from a licensed OK agency.`,
+  path: `/car-insurance-${slug}`,
   keywords: [
     `car insurance ${city}`,
-    `auto insurance ${city} OK`,
-    `cheap car insurance ${city} 2026`,
+    `car insurance ${city} OK`,
+    `cheap car insurance ${city}`,
     `${city} car insurance quotes`,
-    `${city} 25/50/25 liability insurance`,
+    `74008 car insurance`,
   ],
-  openGraph: {
-    title: `Cheap Car Insurance ${city}, OK (2026–2027) | Online Quotes`,
-    description: `Compare ${city}, OK car insurance quotes for 2026–2027 from ${carrierCount} carriers. Fast online 25/50/25 liability & full coverage comparison.`,
-    type: 'website',
-  },
-  alternates: {
-    canonical: `https://cheapestcarinsurancetulsa.com/car-insurance-${slug}`,
-  },
-};
+});
 
 export default function BixbyInsurance() {
   return <LocationPage city={city} county={county} slug={slug} driveTime={driveTime} />;
