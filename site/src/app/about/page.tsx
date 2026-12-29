@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { agencyConfig, founderConfig, carrierCount, oklahomaCompliance, authoritativeSources } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: 'About Us | Licensed Oklahoma Insurance Agency',
-  description: `Learn about ${agencyConfig.name}, a licensed independent insurance agency in Tulsa, OK. Meet our founder ${founderConfig.name} and discover why thousands trust us for car insurance.`,
+  title: 'About Our Tulsa Agency',
+  description: `Learn about ${agencyConfig.name}, a licensed independent Oklahoma insurance agency led by ${founderConfig.name} helping Tulsa drivers compare quotes.`,
   alternates: {
     canonical: 'https://cheapestcarinsurancetulsa.com/about',
   },

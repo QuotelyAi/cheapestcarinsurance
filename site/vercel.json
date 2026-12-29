@@ -45,6 +45,17 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.cheapestcarinsurancetulsa.com"
+        }
+      ],
+      "destination": "https://cheapestcarinsurancetulsa.com/:path*",
+      "statusCode": 301
+    },
+    {
       "source": "/home",
       "destination": "/",
       "statusCode": 301

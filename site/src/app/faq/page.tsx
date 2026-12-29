@@ -5,7 +5,7 @@ import FAQSchema from '@/components/FAQSchema';
 import { agencyConfig, oklahomaCompliance, carrierCount } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: 'Car Insurance FAQ | Common Questions Answered',
+  title: 'Oklahoma Car Insurance FAQ',
   description: 'Answers to frequently asked questions about car insurance in Oklahoma. Learn about coverage requirements, costs, how to save money, and more.',
   openGraph: {
     title: 'Car Insurance FAQ | Cheapest Car Insurance Tulsa',
